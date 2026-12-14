@@ -1,0 +1,76 @@
+/* Callout — semantic/layout tokens only. No primitive references (G1). */
+
+.ds-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--spacing) * 3);
+  padding: calc(var(--spacing) * 4) calc(var(--spacing) * 5);
+  border-radius: var(--radius-lg);
+  font-family: var(--font-sans);
+}
+
+/* ── highlight ─────────────────────────────────────────────── */
+.ds-callout--highlight {
+  border: var(--border-width-thin) solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.ds-callout--highlight .ds-callout__badge {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+/* ── info ──────────────────────────────────────────────────── */
+.ds-callout--info {
+  background: var(--color-surface-info);
+}
+
+.ds-callout--info .ds-callout__badge {
+  background: var(--color-text);
+  color: var(--color-on-primary);
+}
+
+/* ── warning ───────────────────────────────────────────────── */
+.ds-callout--warning {
+  background: var(--color-surface-warning);
+  border: var(--border-width-thin) solid var(--color-danger);
+}
+
+.ds-callout--warning .ds-callout__badge {
+  background: var(--color-danger);
+  color: var(--color-on-primary);
+}
+
+/* ── shared children ───────────────────────────────────────── */
+.ds-callout__badge {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--spacing) * 7);
+  height: calc(var(--spacing) * 7);
+  border-radius: var(--radius-md);
+}
+
+.ds-callout__content {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 1);
+  min-width: 0;
+}
+
+.ds-callout__title {
+  margin: 0;
+  font-size: var(--text-body-1);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-normal);
+  color: var(--color-text);
+}
+
+.ds-callout__description {
+  margin: 0;
+  font-size: var(--text-body-2);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-normal);
+  color: var(--color-text-secondary);
+}

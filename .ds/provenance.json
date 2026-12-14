@@ -1,0 +1,440 @@
+{
+  "level": "L2a",
+  "sourceHash": "d024362124f709c2",
+  "generatedAt": "2026-12-14T16:46:57.349Z",
+  "ownership": {
+    "tokenValue": "figma",
+    "tokenName": "figma",
+    "semanticMapping": "human",
+    "componentApi": "code",
+    "variantMatrix": "figma",
+    "description": "human",
+    "usageGuide": "human"
+  },
+  "notes": [
+    "샘플 색을 제거했습니다. 누락 역할은 학생 승인이 필요합니다."
+  ],
+  "review": [
+    {
+      "name": "overlay",
+      "layer": "layout",
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
+    },
+    {
+      "name": "sm",
+      "layer": "layout",
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
+    },
+    {
+      "name": "full",
+      "layer": "layout",
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
+    },
+    {
+      "name": "thick",
+      "layer": "layout",
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
+    },
+    {
+      "name": "sm",
+      "layer": "layout",
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
+    },
+    {
+      "name": "md",
+      "layer": "layout",
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
+    },
+    {
+      "name": "lg",
+      "layer": "layout",
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
+    },
+    {
+      "name": "fast",
+      "layer": "layout",
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
+    },
+    {
+      "name": "normal",
+      "layer": "layout",
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
+    },
+    {
+      "name": "standard",
+      "layer": "layout",
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
+    },
+    {
+      "name": "sans",
+      "layer": "layout",
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
+    },
+    {
+      "name": "body-2",
+      "layer": "layout",
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
+    },
+    {
+      "name": "body-1",
+      "layer": "layout",
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
+    },
+    {
+      "name": "title",
+      "layer": "layout",
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
+    },
+    {
+      "name": "regular",
+      "layer": "layout",
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
+    },
+    {
+      "name": "medium",
+      "layer": "layout",
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
+    },
+    {
+      "name": "bold",
+      "layer": "layout",
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
+    },
+    {
+      "name": "tight",
+      "layer": "layout",
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
+    },
+    {
+      "name": "normal",
+      "layer": "layout",
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
+    }
+  ],
+  "tokens": {
+    "COLOR:shade-01": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "학생 Figma의 정확한 원시 색"
+    },
+    "COLOR:shade-02": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "학생 Figma의 정확한 원시 색"
+    },
+    "COLOR:shade-02-5": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "학생 Figma의 정확한 원시 색"
+    },
+    "COLOR:shade-02-30": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "학생 Figma의 정확한 원시 색"
+    },
+    "COLOR:neutral-01": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "학생 Figma의 정확한 원시 색"
+    },
+    "COLOR:neutral-02": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "학생 Figma의 정확한 원시 색"
+    },
+    "COLOR:neutral-03": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "학생 Figma의 정확한 원시 색"
+    },
+    "COLOR:neutral-04": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "학생 Figma의 정확한 원시 색"
+    },
+    "COLOR:neutral-05": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "학생 Figma의 정확한 원시 색"
+    },
+    "COLOR:neutral-06": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "학생 Figma의 정확한 원시 색"
+    },
+    "COLOR:neutral-07": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "학생 Figma의 정확한 원시 색"
+    },
+    "COLOR:neutral-08": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "학생 Figma의 정확한 원시 색"
+    },
+    "COLOR:primary-01": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "학생 Figma의 정확한 원시 색"
+    },
+    "COLOR:primary-02": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "학생 Figma의 정확한 원시 색"
+    },
+    "COLOR:error-01": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "학생 Figma의 정확한 원시 색"
+    },
+    "COLOR:error-02": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "학생 Figma의 정확한 원시 색"
+    },
+    "COLOR:accent-01": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "학생 Figma의 정확한 원시 색"
+    },
+    "COLOR:accent-02": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "학생 Figma의 정확한 원시 색"
+    },
+    "COLOR:discount": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "학생 Figma의 정확한 원시 색"
+    },
+    "COLOR:link": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "학생 Figma의 정확한 원시 색"
+    },
+    "RADIUS:md": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "기존/가져온 비색상 layout 값"
+    },
+    "RADIUS:lg": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "기존/가져온 비색상 layout 값"
+    },
+    "SPACING_UNIT:base": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "기존/가져온 비색상 layout 값"
+    },
+    "BORDER_WIDTH:thin": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "기존/가져온 비색상 layout 값"
+    },
+    "COLOR:overlay": {
+      "source": "synthesized",
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
+    },
+    "RADIUS:sm": {
+      "source": "synthesized",
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
+    },
+    "RADIUS:full": {
+      "source": "synthesized",
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
+    },
+    "BORDER_WIDTH:thick": {
+      "source": "synthesized",
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
+    },
+    "SHADOW:sm": {
+      "source": "synthesized",
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
+    },
+    "SHADOW:md": {
+      "source": "synthesized",
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
+    },
+    "SHADOW:lg": {
+      "source": "synthesized",
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
+    },
+    "DURATION:fast": {
+      "source": "synthesized",
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
+    },
+    "DURATION:normal": {
+      "source": "synthesized",
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
+    },
+    "EASING:standard": {
+      "source": "synthesized",
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
+    },
+    "FONT_FAMILY:sans": {
+      "source": "synthesized",
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
+    },
+    "FONT_SIZE:body-2": {
+      "source": "synthesized",
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
+    },
+    "FONT_SIZE:body-1": {
+      "source": "synthesized",
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
+    },
+    "FONT_SIZE:title": {
+      "source": "synthesized",
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
+    },
+    "FONT_WEIGHT:regular": {
+      "source": "synthesized",
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
+    },
+    "FONT_WEIGHT:medium": {
+      "source": "synthesized",
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
+    },
+    "FONT_WEIGHT:bold": {
+      "source": "synthesized",
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
+    },
+    "LINE_HEIGHT:tight": {
+      "source": "synthesized",
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
+    },
+    "LINE_HEIGHT:normal": {
+      "source": "synthesized",
+      "confidence": 0.3,
+      "reason": "기본 layout 보충"
+    },
+    "COLOR:bg": {
+      "source": "human",
+      "confidence": 1,
+      "reason": ".ds/semantic.json 에서 사람이 지정"
+    },
+    "COLOR:surface": {
+      "source": "human",
+      "confidence": 1,
+      "reason": ".ds/semantic.json 에서 사람이 지정"
+    },
+    "COLOR:surface-raised": {
+      "source": "human",
+      "confidence": 1,
+      "reason": ".ds/semantic.json 에서 사람이 지정"
+    },
+    "COLOR:border": {
+      "source": "human",
+      "confidence": 1,
+      "reason": ".ds/semantic.json 에서 사람이 지정"
+    },
+    "COLOR:border-strong": {
+      "source": "human",
+      "confidence": 1,
+      "reason": ".ds/semantic.json 에서 사람이 지정"
+    },
+    "COLOR:text": {
+      "source": "human",
+      "confidence": 1,
+      "reason": ".ds/semantic.json 에서 사람이 지정"
+    },
+    "COLOR:text-secondary": {
+      "source": "human",
+      "confidence": 1,
+      "reason": ".ds/semantic.json 에서 사람이 지정"
+    },
+    "COLOR:text-disabled": {
+      "source": "human",
+      "confidence": 1,
+      "reason": ".ds/semantic.json 에서 사람이 지정"
+    },
+    "COLOR:primary": {
+      "source": "human",
+      "confidence": 1,
+      "reason": ".ds/semantic.json 에서 사람이 지정"
+    },
+    "COLOR:primary-hover": {
+      "source": "human",
+      "confidence": 1,
+      "reason": ".ds/semantic.json 에서 사람이 지정"
+    },
+    "COLOR:primary-active": {
+      "source": "human",
+      "confidence": 1,
+      "reason": ".ds/semantic.json 에서 사람이 지정"
+    },
+    "COLOR:on-primary": {
+      "source": "human",
+      "confidence": 1,
+      "reason": ".ds/semantic.json 에서 사람이 지정"
+    },
+    "COLOR:danger": {
+      "source": "human",
+      "confidence": 1,
+      "reason": ".ds/semantic.json 에서 사람이 지정"
+    },
+    "COLOR:success": {
+      "source": "human",
+      "confidence": 1,
+      "reason": ".ds/semantic.json 에서 사람이 지정"
+    },
+    "COLOR:warning": {
+      "source": "human",
+      "confidence": 1,
+      "reason": ".ds/semantic.json 에서 사람이 지정"
+    },
+    "COLOR:info": {
+      "source": "human",
+      "confidence": 1,
+      "reason": ".ds/semantic.json 에서 사람이 지정"
+    },
+    "COLOR:surface-info": {
+      "source": "human",
+      "confidence": 1,
+      "reason": ".ds/semantic.json 에서 사람이 지정"
+    },
+    "COLOR:surface-warning": {
+      "source": "human",
+      "confidence": 1,
+      "reason": ".ds/semantic.json 에서 사람이 지정"
+    }
+  }
+}

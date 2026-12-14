@@ -1,0 +1,22 @@
+{
+  "Shade 01": "#FFFFFF",
+  "Shade 02": "#222222",
+  "Shade 02-5%": "rgba(34, 34, 34, 0.05)",
+  "Shade 02-30%": "rgba(34, 34, 34, 0.30)",
+  "Neutral 01": "#F7F7F7",
+  "Neutral 02": "#EBEBEB",
+  "Neutral 03": "#DDDDDD",
+  "Neutral 04": "#D3D3D3",
+  "Neutral 05": "#C2C2C2",
+  "Neutral 06": "#B0B0B0",
+  "Neutral 07": "#717171",
+  "Neutral 08": "#5E5E5E",
+  "Primary 01": "#E6475F",
+  "Primary 02": "#FF385C",
+  "Error 01": "#FEF8F6",
+  "Error 02": "#C13515",
+  "Accent 01": "#F6D7DF",
+  "Accent 02": "#D03660",
+  "Discount": "#008A05",
+  "Link": "#004CC4"
+}

@@ -1,0 +1,306 @@
+// ds-page-plan: docs/plans/pages/AirbnbStayBooking.md 3765cb990ac21b42562656dad2353107deab0db2d22d637a8cb7d46b0e3b4093
+import { useState, useCallback } from "react";
+import { Card } from "@/components/Card";
+import { Navigation } from "@/components/Navigation";
+import { Chips } from "@/components/Chips";
+import { Tabs } from "@/components/Tabs";
+import "./HomePage.css";
+
+export default function HomePage() {
+  type CurrencyCode = "USD" | "HKD" | "EUR" | "JPY" | "GBP";
+  type LangKey = "en-US" | "en-UK" | "zh-HK" | "ja-JP" | "fr-FR";
+
+  const LANG_LABELS: Record<LangKey, string> = {
+    "en-US": "English (US)", "en-UK": "English (UK)",
+    "zh-HK": "\u7E41\u9AD4\u4E2D\u6587 (Hong Kong)", "ja-JP": "\u65E5\u672C\u8A9E (Japan)", "fr-FR": "Fran\u00E7ais (France)",
+  };
+  const CURRENCY_LABELS: Record<CurrencyCode, string> = { USD: "$", HKD: "HK$", EUR: "\u20AC", JPY: "\u00A5", GBP: "\u00A3" };
+  const RATES: Record<CurrencyCode, number> = { USD: 1, HKD: 7.8, EUR: 0.92, JPY: 150, GBP: 0.79 };
+  const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+  const LISTINGS = [
+    { id: "listing-1", title: "Malibu Beach House", location: "Malibu, California", pricePerNight: 250, rating: 4.9, reviewCount: 128, isSuperhost: true, category: "beach" },
+    { id: "listing-2", title: "Santa Monica Retreat", location: "Santa Monica, California", pricePerNight: 180, rating: 4.8, reviewCount: 95, category: "beach" },
+    { id: "listing-3", title: "Aspen Lodge", location: "Aspen, Colorado", pricePerNight: 320, rating: 4.9, reviewCount: 156, isSuperhost: true, category: "mountain" },
+    { id: "listing-4", title: "Rocky Mountain Cabin", location: "Estes Park, Colorado", pricePerNight: 200, rating: 4.7, reviewCount: 82, category: "mountain" },
+    { id: "listing-5", title: "NYC Loft", location: "New York, New York", pricePerNight: 150, rating: 4.6, reviewCount: 203, category: "city" },
+    { id: "listing-6", title: "Chicago Apartment", location: "Chicago, Illinois", pricePerNight: 130, rating: 4.7, reviewCount: 117, isSuperhost: true, category: "city" },
+    { id: "listing-7", title: "Lake Tahoe Cabin", location: "South Lake Tahoe, California", pricePerNight: 280, rating: 4.9, reviewCount: 144, isSuperhost: true, category: "cabin" },
+    { id: "listing-8", title: "Smoky Mountains Retreat", location: "Gatlinburg, Tennessee", pricePerNight: 190, rating: 4.8, reviewCount: 98, category: "cabin" },
+  ];
+
+  function convertPrice(usd: number, c: CurrencyCode): number { return Math.round(usd * RATES[c]); }
+  function fmtPriceAttr(usd: number, c: CurrencyCode): string {
+    const v = convertPrice(usd, c); const s = CURRENCY_LABELS[c];
+    if (c === "HKD" || c === "EUR" || c === "JPY" || c === "GBP") return `${s}${v.toLocaleString()}`;
+    return `${s}${v}`;
+  }
+  function buildCalendar(year: number, month: number): (number | null)[][] {
+    const first = new Date(year, month, 1).getDay();
+    const days = new Date(year, month + 1, 0).getDate();
+    const cells: (number | null)[] = [];
+    for (let i = 0; i < first; i++) cells.push(null);
+    for (let d = 1; d <= days; d++) cells.push(d);
+    while (cells.length % 7 !== 0) cells.push(null);
+    const weeks: (number | null)[][] = [];
+    for (let i = 0; i < cells.length; i += 7) weeks.push(cells.slice(i, i + 7));
+    return weeks;
+  }
+  function fmtShort(month: number, day: number): string { return `${MONTH_NAMES[month]} ${day}`; }
+  function parseDate(s: string): { month: number; day: number } | null {
+    const p = s.split(" "); if (p.length < 2) return null;
+    const mi = MONTH_NAMES.indexOf(p[0] ?? ""); if (mi < 0) return null;
+    return { month: mi, day: parseInt(p[1] ?? "1", 10) };
+  }
+  function calcNights(a: string, b: string): number {
+    const d1 = parseDate(a); const d2 = parseDate(b); if (!d1 || !d2) return 5;
+    const diff = Math.round((new Date(2026, d2.month, d2.day).getTime() - new Date(2026, d1.month, d1.day).getTime()) / 86400000);
+    return diff > 0 ? diff : 1;
+  }
+
+  const [currency, setCurrency] = useState<CurrencyCode>("USD");
+  const [language, setLanguage] = useState<LangKey>("en-US");
+  const [showGlobe, setShowGlobe] = useState(false);
+  const [showProfile, setShowProfile] = useState(false);
+  const [showSearch, setShowSearch] = useState(false);
+  const [searchDest, setSearchDest] = useState("");
+  const [appliedSearch, setAppliedSearch] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("beach");
+  const [wishlisted, setWishlisted] = useState<Set<string>>(new Set());
+  const [feedback, setFeedback] = useState<string | null>(null);
+  const [calMonth, setCalMonth] = useState(2);
+  const [checkIn, setCheckIn] = useState("Mar 15");
+  const [checkOut, setCheckOut] = useState("Mar 20");
+  const [adults, setAdults] = useState(2);
+  const [children, setChildren] = useState(0);
+  const [infants, setInfants] = useState(0);
+  const [showLogin, setShowLogin] = useState(false);
+  const [showSignup, setShowSignup] = useState(false);
+  const [loginEmail, setLoginEmail] = useState("");
+  const [signupEmail, setSignupEmail] = useState("");
+  const [activeChips, setActiveChips] = useState<Set<string>>(new Set());
+
+  const CHIP_OPTIONS = [
+    { id: "free-cancellation", label: "Free cancellation" },
+    { id: "superhost", label: "Superhost" },
+    { id: "beachfront", label: "Beachfront" },
+    { id: "pool", label: "Pool" },
+    { id: "instant-book", label: "Instant Book" },
+  ];
+
+  const toggleChip = useCallback((id: string) => {
+    setActiveChips((prev) => {
+      const n = new Set(prev);
+      n.has(id) ? n.delete(id) : n.add(id);
+      return n;
+    });
+  }, []);
+
+  const filtered = LISTINGS.filter((l) => {
+    if (l.category !== selectedCategory) return false;
+    if (appliedSearch && !l.location.toLowerCase().includes(appliedSearch.toLowerCase()) && !l.title.toLowerCase().includes(appliedSearch.toLowerCase())) return false;
+    if (activeChips.has("superhost") && !l.isSuperhost) return false;
+    if (activeChips.has("beachfront") && l.category !== "beach") return false;
+    return true;
+  });
+
+  const stopWishlistBubble = useCallback((e: React.SyntheticEvent) => {
+    const t = e.nativeEvent.target;
+    if (t instanceof Element && t.closest(".ds-card__wishlist-btn")) e.stopPropagation();
+  }, []);
+  const toggleWishlist = useCallback((id: string) => {
+    setWishlisted((prev) => { const n = new Set(prev); n.has(id) ? n.delete(id) : n.add(id); return n; });
+  }, []);
+  const navigateToListing = () => { window.location.href = "/listing"; };
+  const showFeedback = (msg: string) => { setFeedback(msg); setTimeout(() => setFeedback(null), 3000); };
+  const handleLogoClick = useCallback(() => { window.location.href = "/"; }, []);
+  const handleHostClick = useCallback(() => { showFeedback("Hosting mode preview"); }, []);
+  const handleGlobeClick = useCallback(() => { setShowGlobe((v) => !v); setShowProfile(false); }, []);
+  const handleProfileClick = useCallback(() => { setShowProfile((v) => !v); setShowGlobe(false); }, []);
+  const handleOpenSearch = useCallback(() => { setShowSearch(true); }, []);
+  const pickDest = (d: string) => { setSearchDest(d); setAppliedSearch(d); setShowSearch(false); };
+  const prevMonth = () => setCalMonth((m) => (m <= 0 ? 11 : m - 1));
+  const nextMonth = () => setCalMonth((m) => (m >= 11 ? 0 : m + 1));
+  const pickCheckIn = (day: number) => {
+    const d = fmtShort(calMonth, day); setCheckIn(d);
+    if (calcNights(d, checkOut) < 1) setCheckOut(fmtShort(calMonth, Math.min(day + 5, 28)));
+  };
+  const pickCheckOut = (day: number) => { const d = fmtShort(calMonth, day); if (calcNights(checkIn, d) >= 1) setCheckOut(d); };
+  const calWeeks = buildCalendar(2026, calMonth);
+
+  return (
+    <main className="page-Home" data-currency={currency}>
+      {feedback && <div className="page-Home_feedback">{feedback}</div>}
+
+      {showSearch && (
+        <div className="page-Home_overlay-backdrop" onClick={() => setShowSearch(false)}>
+          <div className="page-Home_overlay-panel" onClick={(e) => e.stopPropagation()}>
+            <div className="page-Home_overlay-header">
+              <h2>Search stays</h2>
+              <button type="button" className="page-Home_btn page-Home_btn--tertiary" onClick={() => setShowSearch(false)}>{"\u2715"}</button>
+            </div>
+            <div className="page-Home_overlay-section">
+              <h3>Where</h3>
+              <input className="page-Home_input" placeholder="Search destinations" value={searchDest} onChange={(e) => setSearchDest(e.target.value)} />
+              <div className="page-Home_preset-row">
+                <span className="page-Home_tag" onClick={() => pickDest("Malibu, California")}>Beach</span>
+                <span className="page-Home_tag" onClick={() => pickDest("Colorado")}>Mountain</span>
+                <span className="page-Home_tag" onClick={() => pickDest("New York")}>City</span>
+                <span className="page-Home_tag" onClick={() => pickDest("Tennessee")}>Cabin</span>
+              </div>
+            </div>
+            <div className="page-Home_overlay-section">
+              <h3>Check-in &amp; Check-out</h3>
+              <div className="page-Home_cal-nav">
+                <button type="button" className="page-Home_btn page-Home_btn--tertiary" onClick={prevMonth}>{"\u2039"}</button>
+                <span>{MONTH_NAMES[calMonth]} 2026</span>
+                <button type="button" className="page-Home_btn page-Home_btn--tertiary" onClick={nextMonth}>{"\u203A"}</button>
+              </div>
+              <div className="page-Home_cal-grid">
+                {["S", "M", "T", "W", "T", "F", "S"].map((d, i) => (<span key={`h-${i}`} className="page-Home_cal-dow">{d}</span>))}
+                {calWeeks.flat().map((day, i) =>
+                  day === null ? <span key={`e-${i}`} /> : (
+                    <button key={`d-${i}`} type="button"
+                      className={`page-Home_btn ${fmtShort(calMonth, day) === checkIn || fmtShort(calMonth, day) === checkOut ? "page-Home_btn--primary" : "page-Home_btn--secondary"} page-Home_cal-day`}
+                      onClick={() => { const d = fmtShort(calMonth, day); d < checkIn || calcNights(checkIn, d) < 1 ? pickCheckIn(day) : pickCheckOut(day); }}>
+                      {String(day)}
+                    </button>
+                  ),
+                )}
+              </div>
+              <div className="page-Home_date-summary"><span>Check-in: {checkIn}</span><span>Check-out: {checkOut}</span></div>
+            </div>
+            <div className="page-Home_overlay-section">
+              <h3>Who</h3>
+              {[
+                { label: "Adults", val: adults, set: setAdults, min: 1, max: 16 },
+                { label: "Children", val: children, set: setChildren, min: 0, max: 10 },
+                { label: "Infants", val: infants, set: setInfants, min: 0, max: 5 },
+              ].map((g) => (
+                <div className="page-Home_stepper-row" key={g.label}>
+                  <span>{g.label}</span>
+                  <div className="page-Home_stepper-btns">
+                    <button type="button" className="page-Home_btn page-Home_btn--secondary" onClick={() => g.set((v: number) => Math.max(g.min, v - 1))}>{"\u2212"}</button>
+                    <span className="page-Home_stepper-val">{g.val}</span>
+                    <button type="button" className="page-Home_btn page-Home_btn--secondary" onClick={() => g.set((v: number) => Math.min(g.max, v + 1))}>+</button>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="page-Home_overlay-actions">
+              <button type="button" className="page-Home_btn page-Home_btn--primary" onClick={() => setShowSearch(false)}>Search</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <section className="page-Home_header" data-section="nav">
+        <button className="page-Home_logo" type="button" onClick={handleLogoClick} aria-label="Go to homepage">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="#FF385C" aria-hidden="true">
+            <path d="M16 2C15.2 2 14.5 2.5 14 3.2L5 18.6c-1.7 2.9-2 5.2-1 7.2 1 1.8 3 2.8 5.4 2.8 2.2 0 4.2-1.2 6.6-3.6 2.4 2.4 4.4 3.6 6.6 3.6 2.4 0 4.4-1 5.4-2.8 1-2 .7-4.3-1-7.2L18 3.2C17.5 2.5 16.8 2 16 2zm0 5.4L21.8 18c1 1.7 1.2 3 .8 4-.4.8-1.4 1.2-2.8 1.2-1.8 0-3.4-1.2-5-3.4l-.8-1.2-.8 1.2c-1.6 2.2-3.2 3.4-5 3.4-1.4 0-2.4-.4-2.8-1.2-.4-1-.2-2.3.8-4L16 7.4z" />
+          </svg>
+          <span className="page-Home_wordmark">airbnb</span>
+        </button>
+        <div className="page-Home_search-wrap"><Navigation variant="expanded" onSearchClick={handleOpenSearch} /></div>
+        <div className="page-Home_actions">
+          <button className="page-Home_host-btn" type="button" onClick={handleHostClick}>Become a Host</button>
+          <button className="page-Home_globe-btn" type="button" aria-label="Choose language" onClick={handleGlobeClick}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><path d="M2 12h20" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10A15.3 15.3 0 0 1 12 2z" /></svg>
+          </button>
+          <button className="page-Home_profile-pill" type="button" onClick={handleProfileClick}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M3 6h18" /><path d="M3 12h18" /><path d="M3 18h18" /></svg>
+            <span className="page-Home_avatar"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" /></svg></span>
+          </button>
+        </div>
+        {showGlobe && (
+          <div className="page-Home_popover page-Home_popover--globe">
+            <h4>Language &amp; region</h4>
+            <div className="page-Home_lang-list">
+              {Object.entries(LANG_LABELS).map(([k, label]) => (
+                <button key={k} type="button" className={`page-Home_lang-opt${language === k ? " page-Home_lang-opt--active" : ""}`} onClick={() => { setLanguage(k as LangKey); setShowGlobe(false); }}>{label}</button>
+              ))}
+            </div>
+            <h4>Currency</h4>
+            <div className="page-Home_curr-list">
+              {(Object.keys(CURRENCY_LABELS) as CurrencyCode[]).map((k) => (
+                <button key={k} type="button" className={`page-Home_curr-opt${currency === k ? " page-Home_curr-opt--active" : ""}`} onClick={() => { setCurrency(k); setShowGlobe(false); }}>{k} {CURRENCY_LABELS[k]}</button>
+              ))}
+            </div>
+          </div>
+        )}
+        {showProfile && (
+          <div className="page-Home_popover page-Home_popover--profile">
+            <button type="button" className="page-Home_btn page-Home_btn--primary page-Home_btn--full" onClick={() => { setShowLogin(true); setShowProfile(false); }}>Log in</button>
+            <button type="button" className="page-Home_btn page-Home_btn--secondary page-Home_btn--full" onClick={() => { setShowSignup(true); setShowProfile(false); }}>Sign up</button>
+            <div className="page-Home_popover-divider" />
+            <button type="button" className="page-Home_menu-link" onClick={() => { showFeedback("Airbnb your home"); setShowProfile(false); }}>Airbnb your home</button>
+            <button type="button" className="page-Home_menu-link" onClick={() => { showFeedback("Help Centre"); setShowProfile(false); }}>Help Centre</button>
+          </div>
+        )}
+      </section>
+
+      <section className="page-Home_categories" data-section="categories">
+        <Tabs items={[{ id: "beach", label: "Beach", content: null }, { id: "mountain", label: "Mountain", content: null }, { id: "city", label: "City", content: null }, { id: "cabin", label: "Cabin", content: null }]} defaultTab="beach" onTabChange={setSelectedCategory} />
+        <div className="page-Home_chips-row">
+          {CHIP_OPTIONS.map((chip) => (
+            <Chips key={chip.id} label={chip.label} selected={activeChips.has(chip.id)} onClick={() => toggleChip(chip.id)} />
+          ))}
+        </div>
+      </section>
+
+      {wishlisted.size > 0 && (
+        <div className="page-Home_saved-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" /></svg>
+          <span>Saved stays: {wishlisted.size}</span>
+        </div>
+      )}
+
+      <section className="page-Home_listings" data-section="listings">
+        {filtered.length === 0 ? <p>No stays found</p> : filtered.map((listing) => (
+          <div key={listing.id} data-currency-price={fmtPriceAttr(listing.pricePerNight, currency)} onClick={stopWishlistBubble}>
+            <Card variant="listing" title={listing.title} location={listing.location} pricePerNight={convertPrice(listing.pricePerNight, currency)} rating={listing.rating} reviewCount={listing.reviewCount} isSuperhost={listing.isSuperhost} isWishlisted={wishlisted.has(listing.id)} onWishlistClick={() => toggleWishlist(listing.id)} onClick={navigateToListing} />
+          </div>
+        ))}
+      </section>
+
+      <footer className="page-Home_footer">
+        <div className="page-Home_footer-cols">
+          <div className="page-Home_footer-col"><h4>Support</h4><ul><li>Help Centre</li><li>AirCover</li><li>Anti-discrimination</li><li>Disability support</li><li>Cancellation options</li><li>Report neighbourhood concern</li></ul></div>
+          <div className="page-Home_footer-col"><h4>Hosting</h4><ul><li>Airbnb your home</li><li>AirCover for Hosts</li><li>Hosting resources</li></ul></div>
+          <div className="page-Home_footer-col"><h4>Airbnb</h4><ul><li>Newsroom</li><li>New features</li><li>Careers</li><li>Investors</li></ul></div>
+        </div>
+        <div className="page-Home_footer-bottom">
+          <span>{"\u00A9 2026 Airbnb, Inc. \u00B7 Privacy \u00B7 Terms \u00B7 Sitemap"}</span>
+          <div className="page-Home_footer-social">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" /></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="2" y="2" width="20" height="20" rx="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg>
+          </div>
+        </div>
+      </footer>
+
+      {showLogin && (
+        <div className="page-Home_modal-backdrop" onClick={() => setShowLogin(false)}>
+          <div className="page-Home_modal-card" onClick={(e) => e.stopPropagation()}>
+            <div className="page-Home_modal-head"><h2>Log in</h2><button type="button" className="page-Home_btn page-Home_btn--tertiary" onClick={() => setShowLogin(false)}>{"\u2715"}</button></div>
+            <div className="page-Home_field"><label className="page-Home_field-label">Email</label><input className="page-Home_input" placeholder="you@example.com" value={loginEmail} onChange={(e) => setLoginEmail(e.target.value)} /></div>
+            <div className="page-Home_field"><label className="page-Home_field-label">Password</label><input className="page-Home_input" placeholder="Enter your password" /></div>
+            <button type="button" className="page-Home_btn page-Home_btn--primary page-Home_btn--full" onClick={() => { setShowLogin(false); showFeedback("Logged in as Guest"); }}>Log in</button>
+            <p className="page-Home_modal-foot">{"Don\u2019t have an account? "}<button type="button" className="page-Home_link-btn" onClick={() => { setShowLogin(false); setShowSignup(true); }}>Sign up</button></p>
+          </div>
+        </div>
+      )}
+      {showSignup && (
+        <div className="page-Home_modal-backdrop" onClick={() => setShowSignup(false)}>
+          <div className="page-Home_modal-card" onClick={(e) => e.stopPropagation()}>
+            <div className="page-Home_modal-head"><h2>Sign up</h2><button type="button" className="page-Home_btn page-Home_btn--tertiary" onClick={() => setShowSignup(false)}>{"\u2715"}</button></div>
+            <div className="page-Home_field"><label className="page-Home_field-label">Email</label><input className="page-Home_input" placeholder="you@example.com" value={signupEmail} onChange={(e) => setSignupEmail(e.target.value)} /></div>
+            <div className="page-Home_field"><label className="page-Home_field-label">Password</label><input className="page-Home_input" placeholder="Create a password" /></div>
+            <button type="button" className="page-Home_btn page-Home_btn--primary page-Home_btn--full" onClick={() => { setShowSignup(false); showFeedback("Account created as Guest"); }}>Create account</button>
+            <p className="page-Home_modal-foot">Already have an account? <button type="button" className="page-Home_link-btn" onClick={() => { setShowSignup(false); setShowLogin(true); }}>Log in</button></p>
+          </div>
+        </div>
+      )}
+    </main>
+  );
+}

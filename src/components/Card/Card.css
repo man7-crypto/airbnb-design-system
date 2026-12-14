@@ -1,0 +1,478 @@
+/* Card — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1). */
+
+/* ── Base card surface ── */
+.ds-card {
+  font-family: var(--font-sans);
+  font-size: var(--text-body-2);
+  line-height: var(--leading-normal);
+  color: var(--color-text);
+  box-sizing: border-box;
+}
+
+/* ── Listing & Compact: image + content stack ── */
+.ds-card--listing,
+.ds-card--compact {
+  display: flex;
+  flex-direction: column;
+}
+
+.ds-card__inner--listing,
+.ds-card__inner--compact {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2);
+}
+
+/* ── Image wrapper ── */
+.ds-card__image-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 0.95;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--color-border-strong);
+}
+
+.ds-card__image-wrapper--room {
+  aspect-ratio: 1 / 0.75;
+}
+
+.ds-card__image-placeholder {
+  width: 100%;
+  height: 100%;
+  background: var(--color-border-strong);
+}
+
+/* ── Wishlist button ── */
+.ds-card__wishlist-btn {
+  position: absolute;
+  top: calc(var(--spacing) * 2);
+  right: calc(var(--spacing) * 2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--spacing) * 8);
+  height: calc(var(--spacing) * 8);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.ds-card__wishlist-btn:hover {
+  transform: scale(1.1);
+}
+
+.ds-card__wishlist-btn:focus-visible {
+  outline: var(--border-width-thick) solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ── Close button ── */
+.ds-card__close-btn {
+  position: absolute;
+  top: calc(var(--spacing) * 2);
+  left: calc(var(--spacing) * 2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--spacing) * 6);
+  height: calc(var(--spacing) * 6);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+
+.ds-card__close-btn--room {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.ds-card__close-btn:hover {
+  background: var(--color-neutral-01);
+}
+
+.ds-card__close-btn:focus-visible {
+  outline: var(--border-width-thick) solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ── Superhost badge ── */
+.ds-card__superhost {
+  position: absolute;
+  top: calc(var(--spacing) * 2);
+  left: calc(var(--spacing) * 2);
+  padding: calc(var(--spacing) * 1) calc(var(--spacing) * 2);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-size: var(--text-body-2);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+}
+
+/* ── Carousel dots ── */
+.ds-card__dots {
+  position: absolute;
+  bottom: calc(var(--spacing) * 2);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: calc(var(--spacing) * 1);
+}
+
+.ds-card__dot {
+  width: calc(var(--spacing) * 1.5);
+  height: calc(var(--spacing) * 1.5);
+  border-radius: var(--radius-full);
+  background: var(--color-border-strong);
+  opacity: 0.6;
+}
+
+.ds-card__dot--active {
+  background: var(--color-text);
+  opacity: 1;
+}
+
+/* ── Content area ── */
+.ds-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 0.5);
+}
+
+.ds-card__content--compact {
+  gap: calc(var(--spacing) * 0.5);
+}
+
+/* ── Row layouts ── */
+.ds-card__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ds-card__row--header {
+  gap: calc(var(--spacing) * 1);
+}
+
+/* ── Text elements ── */
+.ds-card__location {
+  font-weight: var(--font-weight-bold);
+  font-size: var(--text-body-2);
+  color: var(--color-text);
+}
+
+.ds-card__title {
+  font-weight: var(--font-weight-bold);
+  font-size: var(--text-body-2);
+  color: var(--color-text);
+}
+
+.ds-card__subtitle {
+  margin: 0;
+  font-size: var(--text-body-2);
+  color: var(--color-text-secondary);
+}
+
+.ds-card__subtitle--compact {
+  font-size: var(--text-body-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ds-card__dates {
+  margin: 0;
+  font-size: var(--text-body-2);
+  color: var(--color-text-secondary);
+}
+
+/* ── Price ── */
+.ds-card__price {
+  font-size: var(--text-body-2);
+  color: var(--color-text);
+}
+
+.ds-card__price-original {
+  text-decoration: line-through;
+  color: var(--color-text-secondary);
+  margin-right: calc(var(--spacing) * 1);
+}
+
+.ds-card__price-current {
+  font-weight: var(--font-weight-bold);
+}
+
+.ds-card__price-strikethrough {
+  text-decoration: line-through;
+  color: var(--color-text-secondary);
+  margin-right: calc(var(--spacing) * 1);
+}
+
+.ds-card__price-bold {
+  font-weight: var(--font-weight-bold);
+  font-size: var(--text-title);
+}
+
+.ds-card__total {
+  margin: 0;
+  font-size: var(--text-body-2);
+  color: var(--color-text-secondary);
+}
+
+/* ── Rating ── */
+.ds-card__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 0.5);
+  font-size: var(--text-body-2);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+}
+
+/* ── Room variant ── */
+.ds-card--room {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2);
+}
+
+.ds-card__inner--room {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2);
+}
+
+.ds-card__room-title {
+  margin: 0;
+  font-size: var(--text-body-1);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+}
+
+.ds-card__room-desc {
+  margin: 0;
+  font-size: var(--text-body-2);
+  color: var(--color-text-secondary);
+}
+
+/* ── Reserve variant ── */
+.ds-card--reserve {
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: calc(var(--spacing) * 6);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-md);
+  max-width: calc(var(--spacing) * 85);
+}
+
+.ds-card__inner--reserve {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 4);
+}
+
+.ds-card__reserve-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ds-card__reserve-price {
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--spacing) * 1);
+  font-size: var(--text-body-1);
+}
+
+/* Date/guest grid */
+.ds-card__reserve-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.ds-card__reserve-cell {
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
+  border-bottom: var(--border-width-thin) solid var(--color-border);
+}
+
+.ds-card__reserve-cell:nth-child(1) {
+  border-right: var(--border-width-thin) solid var(--color-border);
+}
+
+.ds-card__reserve-cell:nth-child(2) {
+  border-bottom: var(--border-width-thin) solid var(--color-border);
+}
+
+.ds-card__reserve-cell--full {
+  grid-column: 1 / -1;
+  border-bottom: none;
+}
+
+.ds-card__reserve-label {
+  font-size: calc(var(--spacing) * 2.5);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  letter-spacing: 0.05em;
+}
+
+.ds-card__reserve-value {
+  font-size: var(--text-body-2);
+  color: var(--color-text-secondary);
+}
+
+.ds-card__reserve-caption {
+  margin: 0;
+  font-size: var(--text-body-2);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+/* Itemized rows */
+.ds-card__reserve-items {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 3);
+}
+
+.ds-card__item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ds-card__item-label {
+  font-size: var(--text-body-2);
+  color: var(--color-text);
+}
+
+.ds-card__item-label--discount {
+  text-decoration: underline;
+  color: var(--color-success);
+}
+
+.ds-card__item-value {
+  font-size: var(--text-body-2);
+  color: var(--color-text);
+}
+
+.ds-card__item-value--discount {
+  color: var(--color-success);
+}
+
+/* Divider */
+.ds-card__divider {
+  border: none;
+  border-top: var(--border-width-thin) solid var(--color-border);
+  margin: 0;
+}
+
+/* Total row */
+.ds-card__reserve-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ds-card__reserve-total-label {
+  font-size: var(--text-body-1);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+}
+
+.ds-card__reserve-total-value {
+  font-size: var(--text-body-1);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+}
+
+/* ── Summary variant ── */
+.ds-card--summary {
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: calc(var(--spacing) * 6);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-md);
+  max-width: calc(var(--spacing) * 100);
+}
+
+.ds-card__inner--summary {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 4);
+}
+
+.ds-card__summary-top {
+  display: flex;
+  gap: calc(var(--spacing) * 3);
+}
+
+.ds-card__summary-thumb {
+  flex-shrink: 0;
+  width: calc(var(--spacing) * 16);
+  height: calc(var(--spacing) * 16);
+  border-radius: var(--radius-md);
+  background: var(--color-border-strong);
+}
+
+.ds-card__summary-info {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 1);
+  min-width: 0;
+}
+
+.ds-card__summary-category {
+  margin: 0;
+  font-size: var(--text-body-2);
+  color: var(--color-text-secondary);
+}
+
+.ds-card__summary-title {
+  margin: 0;
+  font-size: var(--text-body-1);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+}
+
+.ds-card__summary-meta {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 1);
+}
+
+.ds-card__meta-sep {
+  color: var(--color-text-secondary);
+}
+
+.ds-card__summary-meta .ds-card__superhost {
+  position: static;
+  padding: calc(var(--spacing) * 0.5) calc(var(--spacing) * 1.5);
+  font-size: calc(var(--spacing) * 2.5);
+}
+
+.ds-card__aircover {
+  margin: 0;
+  font-size: var(--text-body-2);
+  color: var(--color-text-secondary);
+}
+
+.ds-card__price-details-title {
+  margin: 0;
+  font-size: var(--text-body-1);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+}

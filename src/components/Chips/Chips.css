@@ -1,0 +1,53 @@
+/* Chips — semantic/layout 토큰만 참조한다. primitive 직접 참조는 semantic 부재 시에만 허용. */
+.ds-chips {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(var(--spacing) * 9);
+  padding: 0 calc(var(--spacing) * 4);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-body-2);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-normal);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-standard);
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* ── Selected ── */
+
+.ds-chips--selected {
+  background: var(--color-neutral-01);
+  border: var(--border-width-thick) solid var(--color-text);
+}
+
+/* ── Hover ── */
+
+.ds-chips:hover:not(:disabled) {
+  background: var(--color-neutral-01);
+}
+
+.ds-chips--selected:hover:not(:disabled) {
+  background: var(--color-neutral-02);
+}
+
+/* ── Focus ── */
+
+.ds-chips:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+/* ── Disabled ── */
+
+.ds-chips:disabled {
+  background: var(--color-neutral-02);
+  color: var(--color-neutral-06);
+  border-color: transparent;
+  cursor: not-allowed;
+}

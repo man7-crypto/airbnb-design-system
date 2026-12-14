@@ -1,0 +1,197 @@
+{
+  "$comment": "scripts/figma-tokens.mjs 가 Figma MCP 로 가져온 변수. 손으로 고치지 말고 다시 가져온다. 우리 쪽 정의는 .ds/source.json.",
+  "schema_version": "1.0",
+  "file_key": "",
+  "imported_at": "2026-12-14T05:25:15.705Z",
+  "nodes": [
+    "file:airbnb-vars.json"
+  ],
+  "collections": [
+    {
+      "name": "Figma Colors",
+      "modes": [
+        {
+          "id": "f1",
+          "name": "Mode 1"
+        }
+      ],
+      "variables": [
+        {
+          "id": "figma-shade-01",
+          "name": "shade-01",
+          "type": "COLOR",
+          "value": "#FFFFFF",
+          "figmaName": "Shade 01"
+        },
+        {
+          "id": "figma-shade-02",
+          "name": "shade-02",
+          "type": "COLOR",
+          "value": "#222222",
+          "figmaName": "Shade 02"
+        },
+        {
+          "id": "figma-shade-02-5%",
+          "name": "shade-02-5%",
+          "type": "COLOR",
+          "value": "rgba(34, 34, 34, 0.05)",
+          "figmaName": "Shade 02-5%"
+        },
+        {
+          "id": "figma-shade-02-30%",
+          "name": "shade-02-30%",
+          "type": "COLOR",
+          "value": "rgba(34, 34, 34, 0.30)",
+          "figmaName": "Shade 02-30%"
+        },
+        {
+          "id": "figma-neutral-01",
+          "name": "neutral-01",
+          "type": "COLOR",
+          "value": "#F7F7F7",
+          "figmaName": "Neutral 01"
+        },
+        {
+          "id": "figma-neutral-02",
+          "name": "neutral-02",
+          "type": "COLOR",
+          "value": "#EBEBEB",
+          "figmaName": "Neutral 02"
+        },
+        {
+          "id": "figma-neutral-03",
+          "name": "neutral-03",
+          "type": "COLOR",
+          "value": "#DDDDDD",
+          "figmaName": "Neutral 03"
+        },
+        {
+          "id": "figma-neutral-04",
+          "name": "neutral-04",
+          "type": "COLOR",
+          "value": "#D3D3D3",
+          "figmaName": "Neutral 04"
+        },
+        {
+          "id": "figma-neutral-05",
+          "name": "neutral-05",
+          "type": "COLOR",
+          "value": "#C2C2C2",
+          "figmaName": "Neutral 05"
+        },
+        {
+          "id": "figma-neutral-06",
+          "name": "neutral-06",
+          "type": "COLOR",
+          "value": "#B0B0B0",
+          "figmaName": "Neutral 06"
+        },
+        {
+          "id": "figma-neutral-07",
+          "name": "neutral-07",
+          "type": "COLOR",
+          "value": "#717171",
+          "figmaName": "Neutral 07"
+        },
+        {
+          "id": "figma-neutral-08",
+          "name": "neutral-08",
+          "type": "COLOR",
+          "value": "#5E5E5E",
+          "figmaName": "Neutral 08"
+        },
+        {
+          "id": "figma-primary-01",
+          "name": "primary-01",
+          "type": "COLOR",
+          "value": "#E6475F",
+          "figmaName": "Primary 01"
+        },
+        {
+          "id": "figma-primary-02",
+          "name": "primary-02",
+          "type": "COLOR",
+          "value": "#FF385C",
+          "figmaName": "Primary 02"
+        },
+        {
+          "id": "figma-error-01",
+          "name": "error-01",
+          "type": "COLOR",
+          "value": "#FEF8F6",
+          "figmaName": "Error 01"
+        },
+        {
+          "id": "figma-error-02",
+          "name": "error-02",
+          "type": "COLOR",
+          "value": "#C13515",
+          "figmaName": "Error 02"
+        },
+        {
+          "id": "figma-accent-01",
+          "name": "accent-01",
+          "type": "COLOR",
+          "value": "#F6D7DF",
+          "figmaName": "Accent 01"
+        },
+        {
+          "id": "figma-accent-02",
+          "name": "accent-02",
+          "type": "COLOR",
+          "value": "#D03660",
+          "figmaName": "Accent 02"
+        },
+        {
+          "id": "figma-discount",
+          "name": "discount",
+          "type": "COLOR",
+          "value": "#008A05",
+          "figmaName": "Discount"
+        },
+        {
+          "id": "figma-link",
+          "name": "link",
+          "type": "COLOR",
+          "value": "#004CC4",
+          "figmaName": "Link"
+        }
+      ]
+    }
+  ],
+  "conflicts": [],
+  "typography": {
+    "status": "none",
+    "applied": false,
+    "families": [],
+    "styles": [],
+    "questions": []
+  },
+  "effects": {
+    "converted": [],
+    "review": []
+  },
+  "gradients": [],
+  "raw": {
+    "Shade 01": "#FFFFFF",
+    "Shade 02": "#222222",
+    "Shade 02-5%": "rgba(34, 34, 34, 0.05)",
+    "Shade 02-30%": "rgba(34, 34, 34, 0.30)",
+    "Neutral 01": "#F7F7F7",
+    "Neutral 02": "#EBEBEB",
+    "Neutral 03": "#DDDDDD",
+    "Neutral 04": "#D3D3D3",
+    "Neutral 05": "#C2C2C2",
+    "Neutral 06": "#B0B0B0",
+    "Neutral 07": "#717171",
+    "Neutral 08": "#5E5E5E",
+    "Primary 01": "#E6475F",
+    "Primary 02": "#FF385C",
+    "Error 01": "#FEF8F6",
+    "Error 02": "#C13515",
+    "Accent 01": "#F6D7DF",
+    "Accent 02": "#D03660",
+    "Discount": "#008A05",
+    "Link": "#004CC4"
+  }
+}

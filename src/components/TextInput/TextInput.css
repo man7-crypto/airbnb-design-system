@@ -1,0 +1,63 @@
+/* TextInput — semantic/layout tokens only (primitives noted where no semantic exists) */
+
+.ds-textinput {
+  display: inline-flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 1.5);
+  font-family: var(--font-sans);
+  color: var(--color-text);
+}
+
+.ds-textinput__label {
+  font-size: var(--text-body-2);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+}
+
+.ds-textinput__field {
+  height: calc(var(--spacing) * 12); /* 48px */
+  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
+  border: var(--border-width-thin) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: var(--text-body-1);
+  line-height: var(--leading-normal);
+  outline: none;
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+
+.ds-textinput__field::placeholder {
+  color: var(--color-text-secondary);
+}
+
+/* Focused — 2px dark charcoal border */
+.ds-textinput__field:focus-visible {
+  border: var(--border-width-thick) solid var(--color-text);
+}
+
+/* Error — pink tint bg + red border */
+.ds-textinput--error .ds-textinput__field {
+  background: var(--color-error-01);
+  border-color: var(--color-danger);
+}
+
+.ds-textinput__error {
+  font-size: var(--text-body-2);
+  color: var(--color-danger);
+}
+
+/* Disabled — grey bg + muted text */
+.ds-textinput__field:disabled {
+  background: var(--color-neutral-02);
+  color: var(--color-neutral-06);
+  cursor: not-allowed;
+  border-color: var(--color-neutral-03);
+}
+
+/* Helper text */
+.ds-textinput__help {
+  font-size: var(--text-body-2);
+  color: var(--color-text-secondary);
+}
