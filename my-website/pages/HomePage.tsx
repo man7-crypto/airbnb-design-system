@@ -137,7 +137,7 @@ export default function HomePage() {
           <div className="page-Home_overlay-panel" onClick={(e) => e.stopPropagation()}>
             <div className="page-Home_overlay-header">
               <h2>Search stays</h2>
-              <button type="button" className="page-Home_btn page-Home_btn--tertiary" onClick={() => setShowSearch(false)}>{"\u2715"}</button>
+              <button type="button" className="page-Home_btn page-Home_btn--tertiary" onClick={() => setShowSearch(false)}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6L6 18M6 6l12 12" /></svg></button>
             </div>
             <div className="page-Home_overlay-section">
               <h3>Where</h3>
@@ -196,20 +196,20 @@ export default function HomePage() {
 
       <section className="page-Home_header" data-section="nav">
         <button className="page-Home_logo" type="button" onClick={handleLogoClick} aria-label="Go to homepage">
-          <svg width="32" height="32" viewBox="0 0 32 32" fill="#FF385C" aria-hidden="true">
-            <path d="M16 2C15.2 2 14.5 2.5 14 3.2L5 18.6c-1.7 2.9-2 5.2-1 7.2 1 1.8 3 2.8 5.4 2.8 2.2 0 4.2-1.2 6.6-3.6 2.4 2.4 4.4 3.6 6.6 3.6 2.4 0 4.4-1 5.4-2.8 1-2 .7-4.3-1-7.2L18 3.2C17.5 2.5 16.8 2 16 2zm0 5.4L21.8 18c1 1.7 1.2 3 .8 4-.4.8-1.4 1.2-2.8 1.2-1.8 0-3.4-1.2-5-3.4l-.8-1.2-.8 1.2c-1.6 2.2-3.2 3.4-5 3.4-1.4 0-2.4-.4-2.8-1.2-.4-1-.2-2.3.8-4L16 7.4z" />
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#FF385C" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M16 3c-2.5 0-4.7 2.1-7.4 7.7C5.8 16.5 4 20.8 4 23.8 4 27.3 6.8 30 10.2 30c2.2 0 4.1-1.2 5.8-3.3 1.7 2.1 3.6 3.3 5.8 3.3 3.4 0 6.2-2.7 6.2-6.2 0-3-1.8-7.3-4.6-13.1C20.7 5.1 18.5 3 16 3zm0 19.6c-1.8-2.2-3-4.3-3-6.1 0-1.7 1.3-3 3-3s3 1.3 3 3c0 1.8-1.2 3.9-3 6.1z" />
           </svg>
-          <span className="page-Home_wordmark">airbnb</span>
+          <span className="page-Home_wordmark" style={{ color: "#FF385C", fontWeight: 700, letterSpacing: "-0.03em", fontSize: "21px" }}>airbnb</span>
         </button>
         <div className="page-Home_search-wrap"><Navigation variant="expanded" onSearchClick={handleOpenSearch} /></div>
         <div className="page-Home_actions">
           <button className="page-Home_host-btn" type="button" onClick={handleHostClick}>Become a Host</button>
           <button className="page-Home_globe-btn" type="button" aria-label="Choose language" onClick={handleGlobeClick}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><path d="M2 12h20" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10A15.3 15.3 0 0 1 12 2z" /></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3 12h18" /><path d="M12 3a15.3 15.3 0 0 1 4 9 15.3 15.3 0 0 1-4 9 15.3 15.3 0 0 1-4-9 15.3 15.3 0 0 1 4-9z" /></svg>
           </button>
           <button className="page-Home_profile-pill" type="button" onClick={handleProfileClick}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M3 6h18" /><path d="M3 12h18" /><path d="M3 18h18" /></svg>
-            <span className="page-Home_avatar"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" /></svg></span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M4 7h16" /><path d="M4 12h16" /><path d="M4 17h16" /></svg>
+            <span className="page-Home_avatar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="3.5" /><path d="M5 20a7 7 0 0 1 14 0" /></svg></span>
           </button>
         </div>
         {showGlobe && (
@@ -250,7 +250,7 @@ export default function HomePage() {
 
       {wishlisted.size > 0 && (
         <div className="page-Home_saved-badge">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" /></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#FF385C" stroke="#FF385C" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M12 6C10 3 7 3 5 5s-2 5 0 7l7 7 7-7c2-2 2-5 0-7s-5-2-7 0z" /></svg>
           <span>Saved stays: {wishlisted.size}</span>
         </div>
       )}
@@ -282,7 +282,7 @@ export default function HomePage() {
       {showLogin && (
         <div className="page-Home_modal-backdrop" onClick={() => setShowLogin(false)}>
           <div className="page-Home_modal-card" onClick={(e) => e.stopPropagation()}>
-            <div className="page-Home_modal-head"><h2>Log in</h2><button type="button" className="page-Home_btn page-Home_btn--tertiary" onClick={() => setShowLogin(false)}>{"\u2715"}</button></div>
+            <div className="page-Home_modal-head"><h2>Log in</h2><button type="button" className="page-Home_btn page-Home_btn--tertiary" onClick={() => setShowLogin(false)}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6L6 18M6 6l12 12" /></svg></button></div>
             <div className="page-Home_field"><label className="page-Home_field-label">Email</label><input className="page-Home_input" placeholder="you@example.com" value={loginEmail} onChange={(e) => setLoginEmail(e.target.value)} /></div>
             <div className="page-Home_field"><label className="page-Home_field-label">Password</label><input className="page-Home_input" placeholder="Enter your password" /></div>
             <button type="button" className="page-Home_btn page-Home_btn--primary page-Home_btn--full" onClick={() => { setShowLogin(false); showFeedback("Logged in as Guest"); }}>Log in</button>
@@ -293,7 +293,7 @@ export default function HomePage() {
       {showSignup && (
         <div className="page-Home_modal-backdrop" onClick={() => setShowSignup(false)}>
           <div className="page-Home_modal-card" onClick={(e) => e.stopPropagation()}>
-            <div className="page-Home_modal-head"><h2>Sign up</h2><button type="button" className="page-Home_btn page-Home_btn--tertiary" onClick={() => setShowSignup(false)}>{"\u2715"}</button></div>
+            <div className="page-Home_modal-head"><h2>Sign up</h2><button type="button" className="page-Home_btn page-Home_btn--tertiary" onClick={() => setShowSignup(false)}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6L6 18M6 6l12 12" /></svg></button></div>
             <div className="page-Home_field"><label className="page-Home_field-label">Email</label><input className="page-Home_input" placeholder="you@example.com" value={signupEmail} onChange={(e) => setSignupEmail(e.target.value)} /></div>
             <div className="page-Home_field"><label className="page-Home_field-label">Password</label><input className="page-Home_input" placeholder="Create a password" /></div>
             <button type="button" className="page-Home_btn page-Home_btn--primary page-Home_btn--full" onClick={() => { setShowSignup(false); showFeedback("Account created as Guest"); }}>Create account</button>
