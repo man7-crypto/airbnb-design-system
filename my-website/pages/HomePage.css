@@ -1,7 +1,7 @@
 .page-Home {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 20px 40px;
+  padding: 24px 40px 40px;
 }
 
 html {
@@ -174,9 +174,9 @@ html {
 }
 
 
-/* ══════════════════════════════════════════════════
+/* ╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝
    Header row: logo | search | actions
-   ══════════════════════════════════════════════════ */
+   ╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝ */
 .page-Home_header {
   width: 100%;
   max-width: 1200px;
@@ -187,8 +187,9 @@ html {
   align-items: center;
   justify-content: space-between;
   box-sizing: border-box;
-  margin-bottom: 16px;
+  margin-bottom: 20px;
   position: relative;
+  border-bottom: 1px solid #ebebeb;
 }
 
 .page-Home_logo {
@@ -207,7 +208,7 @@ html {
   font-size: 22px;
   font-weight: 700;
   color: #ff385c;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.02em;
 }
 
 .page-Home_search-wrap {
@@ -280,9 +281,9 @@ html {
   overflow: hidden;
 }
 
-/* ══════════════════════════════════════════════════
+/* ╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝
    Globe & Profile popovers
-   ══════════════════════════════════════════════════ */
+   ╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝ */
 .page-Home_popover {
   position: absolute;
   top: calc(100% + 4px);
@@ -375,9 +376,9 @@ html {
   background: #f7f7f7;
 }
 
-/* ══════════════════════════════════════════════════
+/* ╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝
    Categories & saved badge
-   ══════════════════════════════════════════════════ */
+   ╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝ */
 .page-Home_categories {
   margin-bottom: 20px;
 }
@@ -389,9 +390,9 @@ html {
   margin-top: 12px;
 }
 
-/* ══════════════════════════════════════════════════
+/* ╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝
    Listings grid �?real Unsplash photos + visible prices
-   ══════════════════════════════════════════════════ */
+   ╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝ */
 .page-Home_listings {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -446,9 +447,9 @@ html {
 }
 
 
-/* ══════════════════════════════════════════════════
+/* ╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝
    Search overlay �?dimmed backdrop + centered white card
-   ══════════════════════════════════════════════════ */
+   ╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝ */
 .page-Home_overlay-backdrop {
   position: fixed;
   inset: 0;
@@ -580,9 +581,9 @@ html {
   text-align: center;
 }
 
-/* ══════════════════════════════════════════════════
+/* ╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝
    Login / Signup modals
-   ══════════════════════════════════════════════════ */
+   ╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝ */
 .page-Home_modal-backdrop {
   position: fixed;
   inset: 0;
@@ -633,9 +634,9 @@ html {
   padding: 0;
 }
 
-/* ══════════════════════════════════════════════════
+/* ╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝
    Full-width footer (matches ListingDetailPage)
-   ══════════════════════════════════════════════════ */
+   ╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝ */
 .page-Home_footer {
   position: relative;
   left: calc(-50vw + 50%);
