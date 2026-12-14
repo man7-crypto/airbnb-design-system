@@ -212,3 +212,14 @@
 .page-Home_host-btn:hover, .page-LD_host-btn:hover, .page-BC_host-btn:hover { background: #F7F7F7; }
 .page-LD_section, .page-LD_amenities, .page-LD_host, .page-LD_reviews { border-top: 1px solid #EBEBEB; padding-top: 28px; margin-top: 28px; }
 .page-LD_reserve-col, .page-BC_summary { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12); border-radius: 12px; }
+
+/* Mobile Responsive Rules */
+@media (max-width: 768px) {
+  .page-Home, .page-LD, .page-BC { padding: 12px 16px !important; max-width: 100% !important; overflow-x: hidden; }
+  .page-Home_header, .page-LD_header, .page-BC_header { padding: 12px 16px !important; flex-wrap: wrap; gap: 10px; }
+  .page-Home_grid { grid-template-columns: 1fr !important; gap: 20px !important; }
+  .page-LD_main, .page-LD_grid, .page-BC_grid, .page-BC_layout { grid-template-columns: 1fr !important; gap: 24px !important; }
+  .page-LD_gallery, .page-LD_collage { grid-template-columns: 1fr !important; }
+  .page-LD_amenities-grid { grid-template-columns: 1fr !important; }
+  .page-Home_footer-cols, .page-LD_footer-cols, .page-BC_footer-cols { grid-template-columns: 1fr !important; gap: 20px !important; padding: 24px 16px !important; }
+}
