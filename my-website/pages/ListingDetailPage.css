@@ -497,3 +497,10 @@
 .page-LD_footer-social { display: flex; gap: 16px; color: #222; }
 .page-LD_footer-social svg { cursor: pointer; transition: color 0.15s; }
 .page-LD_footer-social svg:hover { color: #ff385c; }
+
+/* Official Airbnb Polish */
+.page-Home_header, .page-LD_header, .page-BC_header { border-bottom: 1px solid #EBEBEB; margin-bottom: 24px; }
+.page-Home_host-btn, .page-LD_host-btn, .page-BC_host-btn { padding: 10px 14px; border-radius: 999px; transition: background 150ms ease; }
+.page-Home_host-btn:hover, .page-LD_host-btn:hover, .page-BC_host-btn:hover { background: #F7F7F7; }
+.page-LD_section, .page-LD_amenities, .page-LD_host, .page-LD_reviews { border-top: 1px solid #EBEBEB; padding-top: 28px; margin-top: 28px; }
+.page-LD_reserve-col, .page-BC_summary { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12); border-radius: 12px; }

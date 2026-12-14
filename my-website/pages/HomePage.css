@@ -143,11 +143,13 @@ html {
 .page-Home_listings {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
+  gap: 28px 24px;
 }
 
 .page-Home_listings .ds-card__image-wrapper {
   aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 12px;
 }
 
 .page-Home_listings .ds-card__image-placeholder {
@@ -171,6 +173,11 @@ html {
   aspect-ratio: 1 / 1;
   width: 100%;
   object-fit: cover;
+  transition: transform 250ms ease;
+}
+
+.page-Home_listings > div:hover .ds-card__image {
+  transform: scale(1.03);
 }
 
 
@@ -396,12 +403,14 @@ html {
 .page-Home_listings {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
+  gap: 28px 24px;
   margin-bottom: 40px;
 }
 
 .page-Home_listings .ds-card__image-wrapper {
   aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 12px;
 }
 
 .page-Home_listings .ds-card__image-placeholder {
@@ -437,6 +446,11 @@ html {
   aspect-ratio: 1 / 1;
   width: 100%;
   object-fit: cover;
+  transition: transform 250ms ease;
+}
+
+.page-Home_listings > div:hover .ds-card__image {
+  transform: scale(1.03);
 }
 
 .page-Home_listings .ds-card__wishlist-btn {
@@ -473,7 +487,7 @@ html {
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 28px 24px;
 }
 
 .page-Home_overlay-header {
@@ -650,7 +664,7 @@ html {
 .page-Home_footer-cols {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  gap: 28px 24px;
   max-width: 1200px;
   margin: 0 auto 24px;
   padding: 0 40px;
@@ -707,3 +721,10 @@ html {
 .page-Home_footer-social svg:hover {
   color: #ff385c;
 }
+
+/* Official Airbnb Polish */
+.page-Home_header, .page-LD_header, .page-BC_header { border-bottom: 1px solid #EBEBEB; margin-bottom: 24px; }
+.page-Home_host-btn, .page-LD_host-btn, .page-BC_host-btn { padding: 10px 14px; border-radius: 999px; transition: background 150ms ease; }
+.page-Home_host-btn:hover, .page-LD_host-btn:hover, .page-BC_host-btn:hover { background: #F7F7F7; }
+.page-LD_section, .page-LD_amenities, .page-LD_host, .page-LD_reviews { border-top: 1px solid #EBEBEB; padding-top: 28px; margin-top: 28px; }
+.page-LD_reserve-col, .page-BC_summary { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12); border-radius: 12px; }
