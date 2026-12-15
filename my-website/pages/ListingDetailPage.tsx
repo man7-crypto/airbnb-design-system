@@ -17,6 +17,7 @@ export default function ListingDetailPage() {
   const CURRENCY_LABELS: Record<CurrencyCode, string> = { USD: "$", HKD: "HK$", EUR: "\u20AC", JPY: "\u00A5", GBP: "\u00A3" };
   const RATES: Record<CurrencyCode, number> = { USD: 1, HKD: 7.8, EUR: 0.92, JPY: 150, GBP: 0.79 };
   const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const params = new URLSearchParams(window.location.search);
   const NIGHTLY_RATE = parseInt(params.get("price") || "280", 10); const CLEANING_FEE = 75; const SERVICE_FEE = 150;
   const PHOTOS = [
     "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800&h=600&fit=crop",
@@ -75,8 +76,6 @@ export default function ListingDetailPage() {
   const [showSignup, setShowSignup] = useState(false);
   const [loginEmail, setLoginEmail] = useState("");
   const [signupEmail, setSignupEmail] = useState("");
-
-  const params = new URLSearchParams(window.location.search);
   const initialCheckIn = params.get("checkIn") || "Mar 15";
   const initialCheckOut = params.get("checkOut") || "Mar 20";
   const initialGuests = parseInt(params.get("guests") || "4", 10);
@@ -191,16 +190,16 @@ export default function ListingDetailPage() {
             <div className="page-LD_amenity-row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#222" strokeWidth="2" strokeLinecap="round"><rect x="2" y="3" width="20" height="14" rx="2" /><path d="M8 21h8M12 17v4" /></svg><span>TV</span></div>
           </div></section>
           <section className="page-LD_section" data-section="amenities-transit"><h3>Nearby &amp; Transit</h3><div className="page-LD_amenity-grid">
-            <div className="page-LD_amenity-row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#222" strokeWidth="2" strokeLinecap="round"><path d="M17.5 19H9a7 7 0 1 1 0-14h8.5" /><path d="M21 12l-4-4m4 4l-4 4" /></svg><span>Beach â€” 2 min walk</span></div>
-            <div className="page-LD_amenity-row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#222" strokeWidth="2" strokeLinecap="round"><circle cx="7" cy="18" r="2" /><circle cx="17" cy="18" r="2" /><path d="M2 12h19.6" /></svg><span>Bus stop â€” 5 min walk</span></div>
-            <div className="page-LD_amenity-row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#222" strokeWidth="2" strokeLinecap="round"><rect x="4" y="3" width="16" height="18" rx="2" /><path d="M4 11h16M12 3v18" /></svg><span>Metro â€” 10 min drive</span></div>
-            <div className="page-LD_amenity-row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#222" strokeWidth="2" strokeLinecap="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" /><path d="M3 6h18" /></svg><span>Grocery â€” 3 min walk</span></div>
+            <div className="page-LD_amenity-row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#222" strokeWidth="2" strokeLinecap="round"><path d="M17.5 19H9a7 7 0 1 1 0-14h8.5" /><path d="M21 12l-4-4m4 4l-4 4" /></svg><span>Beach â€?2 min walk</span></div>
+            <div className="page-LD_amenity-row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#222" strokeWidth="2" strokeLinecap="round"><circle cx="7" cy="18" r="2" /><circle cx="17" cy="18" r="2" /><path d="M2 12h19.6" /></svg><span>Bus stop â€?5 min walk</span></div>
+            <div className="page-LD_amenity-row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#222" strokeWidth="2" strokeLinecap="round"><rect x="4" y="3" width="16" height="18" rx="2" /><path d="M4 11h16M12 3v18" /></svg><span>Metro â€?10 min drive</span></div>
+            <div className="page-LD_amenity-row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#222" strokeWidth="2" strokeLinecap="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" /><path d="M3 6h18" /></svg><span>Grocery â€?3 min walk</span></div>
           </div></section>
           <section className="page-LD_section" data-section="amenities-dining"><h3>Local Venues &amp; Dining</h3><div className="page-LD_amenity-grid">
-            <div className="page-LD_amenity-row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#222" strokeWidth="2" strokeLinecap="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" /></svg><span>Nobu Malibu â€” 5 min drive</span></div>
-            <div className="page-LD_amenity-row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#222" strokeWidth="2" strokeLinecap="round"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z" /><path d="M12 6v6l4 2" /></svg><span>Malibu Farm â€” 3 min walk</span></div>
-            <div className="page-LD_amenity-row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#222" strokeWidth="2" strokeLinecap="round"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg><span>The Surf Lodge â€” 7 min drive</span></div>
-            <div className="page-LD_amenity-row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#222" strokeWidth="2" strokeLinecap="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" /></svg><span>Duke&apos;s Malibu â€” 4 min drive</span></div>
+            <div className="page-LD_amenity-row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#222" strokeWidth="2" strokeLinecap="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" /></svg><span>Nobu Malibu â€?5 min drive</span></div>
+            <div className="page-LD_amenity-row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#222" strokeWidth="2" strokeLinecap="round"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z" /><path d="M12 6v6l4 2" /></svg><span>Malibu Farm â€?3 min walk</span></div>
+            <div className="page-LD_amenity-row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#222" strokeWidth="2" strokeLinecap="round"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg><span>The Surf Lodge â€?7 min drive</span></div>
+            <div className="page-LD_amenity-row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#222" strokeWidth="2" strokeLinecap="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" /></svg><span>Duke&apos;s Malibu â€?4 min drive</span></div>
           </div></section>
         </div>
 

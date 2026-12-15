@@ -29,6 +29,7 @@ export default function BookingConfirmationPage() {
     const d1 = parseDateStr(a); const d2 = parseDateStr(b); if (!d1 || !d2) return 5;
     return Math.max(1, Math.round((d2.getTime() - d1.getTime()) / 86400000));
   }
+  const params = new URLSearchParams(window.location.search);
   const NIGHTLY_RATE = parseInt(params.get("price") || "280", 10); const CLEANING_FEE = 75; const SERVICE_FEE = 150;
   const listingTitle = params.get("title") || "Shek O Cliffside Villa";
   const listingLocation = params.get("location") || "Shek O, Hong Kong";
@@ -53,8 +54,6 @@ export default function BookingConfirmationPage() {
   const [showSignup, setShowSignup] = useState(false);
   const [loginEmail, setLoginEmail] = useState("");
   const [signupEmail, setSignupEmail] = useState("");
-
-  const params = new URLSearchParams(window.location.search);
   const checkIn = params.get("checkIn") || "Mar 15";
   const checkOut = params.get("checkOut") || "Mar 20";
   const guests = parseInt(params.get("guests") || "4", 10);
