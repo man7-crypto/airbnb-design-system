@@ -19,14 +19,14 @@ export default function HomePage() {
   const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
   const LISTINGS = [
-    { id: "listing-1", title: "Malibu Beach House", location: "Malibu, California", pricePerNight: 250, rating: 4.9, reviewCount: 128, isSuperhost: true, category: "beach" },
-    { id: "listing-2", title: "Santa Monica Retreat", location: "Santa Monica, California", pricePerNight: 180, rating: 4.8, reviewCount: 95, category: "beach" },
-    { id: "listing-3", title: "Aspen Lodge", location: "Aspen, Colorado", pricePerNight: 320, rating: 4.9, reviewCount: 156, isSuperhost: true, category: "mountain" },
-    { id: "listing-4", title: "Rocky Mountain Cabin", location: "Estes Park, Colorado", pricePerNight: 200, rating: 4.7, reviewCount: 82, category: "mountain" },
-    { id: "listing-5", title: "NYC Loft", location: "New York, New York", pricePerNight: 150, rating: 4.6, reviewCount: 203, category: "city" },
-    { id: "listing-6", title: "Chicago Apartment", location: "Chicago, Illinois", pricePerNight: 130, rating: 4.7, reviewCount: 117, isSuperhost: true, category: "city" },
-    { id: "listing-7", title: "Lake Tahoe Cabin", location: "South Lake Tahoe, California", pricePerNight: 280, rating: 4.9, reviewCount: 144, isSuperhost: true, category: "cabin" },
-    { id: "listing-8", title: "Smoky Mountains Retreat", location: "Gatlinburg, Tennessee", pricePerNight: 190, rating: 4.8, reviewCount: 98, category: "cabin" },
+    { id: "listing-1", title: "Shek O Cliffside Villa", location: "Shek O, Hong Kong", pricePerNight: 280, rating: 4.96, reviewCount: 142, isSuperhost: true, category: "beach" },
+    { id: "listing-2", title: "Sai Kung Waterfront Glasshouse", location: "Sai Kung, Hong Kong", pricePerNight: 240, rating: 4.91, reviewCount: 98, category: "beach" },
+    { id: "listing-3", title: "Niseko Powder Timber Chalet", location: "Niseko, Hokkaido", pricePerNight: 360, rating: 4.98, reviewCount: 174, isSuperhost: true, category: "mountain" },
+    { id: "listing-4", title: "Jiufen Misty Mountain Loft", location: "New Taipei, Taiwan", pricePerNight: 165, rating: 4.88, reviewCount: 119, category: "mountain" },
+    { id: "listing-5", title: "Central Heritage Loft", location: "Central, Hong Kong", pricePerNight: 195, rating: 4.85, reviewCount: 210, category: "city" },
+    { id: "listing-6", title: "Shibuya Skyline Penthouse", location: "Tokyo, Japan", pricePerNight: 230, rating: 4.92, reviewCount: 163, isSuperhost: true, category: "city" },
+    { id: "listing-7", title: "Arashiyama Cedar Machiya", location: "Kyoto, Japan", pricePerNight: 275, rating: 4.97, reviewCount: 151, isSuperhost: true, category: "cabin" },
+    { id: "listing-8", title: "Alishan Cypress Forest Cabin", location: "Chiayi, Taiwan", pricePerNight: 185, rating: 4.89, reviewCount: 87, category: "cabin" },
   ];
 
   function convertPrice(usd: number, c: CurrencyCode): number { return Math.round(usd * RATES[c]); }
@@ -143,10 +143,10 @@ export default function HomePage() {
               <h3>Where</h3>
               <input className="page-Home_input" placeholder="Search destinations" value={searchDest} onChange={(e) => setSearchDest(e.target.value)} />
               <div className="page-Home_preset-row">
-                <span className="page-Home_tag" onClick={() => pickDest("Malibu, California")}>Beach</span>
-                <span className="page-Home_tag" onClick={() => pickDest("Colorado")}>Mountain</span>
-                <span className="page-Home_tag" onClick={() => pickDest("New York")}>City</span>
-                <span className="page-Home_tag" onClick={() => pickDest("Tennessee")}>Cabin</span>
+                <span className="page-Home_tag" onClick={() => pickDest("Hong Kong")}>Hong Kong</span>
+                <span className="page-Home_tag" onClick={() => pickDest("Hokkaido")}>Hokkaido</span>
+                <span className="page-Home_tag" onClick={() => pickDest("Taiwan")}>Taiwan</span>
+                <span className="page-Home_tag" onClick={() => pickDest("Tokyo")}>Tokyo</span>
               </div>
             </div>
             <div className="page-Home_overlay-section">
@@ -252,6 +252,13 @@ export default function HomePage() {
         <div className="page-Home_saved-badge">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="#FF385C" stroke="#FF385C" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M12 6C10 3 7 3 5 5s-2 5 0 7l7 7 7-7c2-2 2-5 0-7s-5-2-7 0z" /></svg>
           <span>Saved stays: {wishlisted.size}</span>
+        </div>
+      )}
+
+      {(appliedSearch || activeChips.size > 0) && (
+        <div className="page-Home_results-summary">
+          <span>Showing {filtered.length} curated stay{filtered.length !== 1 ? "s" : ""}</span>
+          <button type="button" className="page-Home_btn page-Home_btn--secondary" onClick={() => { setAppliedSearch(""); setSearchDest(""); setSelectedCategory("beach"); setActiveChips(new Set()); }}>Reset filters</button>
         </div>
       )}
 

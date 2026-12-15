@@ -17,7 +17,7 @@ export default function ListingDetailPage() {
   const CURRENCY_LABELS: Record<CurrencyCode, string> = { USD: "$", HKD: "HK$", EUR: "\u20AC", JPY: "\u00A5", GBP: "\u00A3" };
   const RATES: Record<CurrencyCode, number> = { USD: 1, HKD: 7.8, EUR: 0.92, JPY: 150, GBP: 0.79 };
   const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  const NIGHTLY_RATE = 250; const CLEANING_FEE = 75; const SERVICE_FEE = 150;
+  const NIGHTLY_RATE = 280; const CLEANING_FEE = 75; const SERVICE_FEE = 150;
   const PHOTOS = [
     "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800&h=600&fit=crop",
     "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&h=400&fit=crop",
@@ -26,10 +26,10 @@ export default function ListingDetailPage() {
     "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&h=400&fit=crop",
   ];
   const REVIEWS = [
-    { id: "r1", name: "Alex", date: "March 2026", text: "Absolutely stunning property! The ocean views are breathtaking and the villa is even better than the photos." },
-    { id: "r2", name: "Maria", date: "February 2026", text: "Perfect getaway. The pool area is incredible and the beach access is unbeatable." },
-    { id: "r3", name: "James", date: "January 2026", text: "Beautiful villa with everything you need. The kitchen is well-equipped and the bedrooms are very comfortable." },
-    { id: "r4", name: "Yuki", date: "December 2025", text: "We had a wonderful stay. The location is perfect \u2014 close to restaurants but still feels private." },
+    { id: "r1", name: "Alex", date: "March 2026", text: "The cliffside views are absolutely breathtaking! Waking up to the sound of waves and the Dragon\u2019s Back trail right at your doorstep \u2014 pure magic." },
+    { id: "r2", name: "Maria", date: "February 2026", text: "Mei-Ling is an incredible host. The villa is even more beautiful in person, and Shek O Beach is just stunning." },
+    { id: "r3", name: "James", date: "January 2026", text: "Perfect peaceful getaway from the city. The village has amazing seafood and the hiking trail is world-class." },
+    { id: "r4", name: "Yuki", date: "December 2025", text: "We had a wonderful stay. The location feels worlds away from central HK yet it\u2019s so accessible." },
   ];
 
   function convertPrice(usd: number, c: CurrencyCode): number { return Math.round(usd * RATES[c]); }
@@ -151,8 +151,8 @@ export default function ListingDetailPage() {
       </section>
 
       <section className="page-LD_title-section" data-section="title">
-        <h1 className="page-LD_title">Malibu Oceanfront Villa</h1>
-        <p className="page-LD_subtitle">Entire villa · 6 guests · 3 bedrooms · 4 beds · 3 baths</p>
+        <h1 className="page-LD_title">Shek O Cliffside Villa · Shek O, Hong Kong</h1>
+        <p className="page-LD_subtitle">Entire coastal villa · 6 guests · 3 bedrooms · 4 beds · 3 baths</p>
       </section>
 
       <section className="page-LD_gallery" data-section="gallery">
@@ -164,10 +164,10 @@ export default function ListingDetailPage() {
 
       <div className="page-LD_content">
         <div className="page-LD_left">
-          <section className="page-LD_section" data-section="about"><h2>About this stay</h2><p>Escape to this stunning Malibu Oceanfront Villa with breathtaking panoramic ocean views. This beautifully designed coastal retreat features open-plan living, floor-to-ceiling windows, a private infinity pool, and direct beach access.</p></section>
+          <section className="page-LD_section" data-section="about"><h2>About this stay</h2><p>Perched on the lush cliffs of Shek O, this stunning coastal villa offers panoramic views of the South China Sea and the iconic Dragon\u2019s Back headland. Beautifully designed with natural timber finishes, floor-to-ceiling windows, a tropical garden, and an outdoor soaking tub, it\u2019s the perfect escape from the buzz of central Hong Kong \u2014 yet only 20 minutes from the city by MTR.</p></section>
           <section className="page-LD_section page-LD_host-card" data-section="host">
             <div className="page-LD_host-avatar"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="3.5" /><path d="M5 20a7 7 0 0 1 14 0" /></svg></div>
-            <div className="page-LD_host-info"><h3>Hosted by Sarah · Superhost · 7 years hosting</h3><p className="page-LD_host-stats">{"\u2605 4.90 · 128 reviews"}</p><p className="page-LD_host-bio">Welcome! I love sharing my beachside retreat with guests from around the world.</p><p className="page-LD_host-details">Languages: English, Cantonese</p><p className="page-LD_host-details">Response time: within an hour</p></div>
+            <div className="page-LD_host-info"><h3>Hosted by Mei-Ling · Superhost · 8 years hosting</h3><p className="page-LD_host-stats">{"\u2605 4.96 · 142 reviews"}</p><p className="page-LD_host-bio">Welcome to my cliffside home! I grew up in Shek O and love sharing this hidden gem with travellers. Whether you want to hike Dragon\u2019s Back at sunrise or enjoy fresh seafood at the village, I\u2019ll make sure your stay is unforgettable.</p><p className="page-LD_host-details">Languages: English, Cantonese, Mandarin</p><p className="page-LD_host-details">Response time: within 30 mins</p></div>
           </section>
           <section className="page-LD_section" data-section="reviews">
             <h2>{"\u2605 4.90 · 128 reviews"}</h2>

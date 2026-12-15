@@ -29,7 +29,7 @@ export default function BookingConfirmationPage() {
     const d1 = parseDateStr(a); const d2 = parseDateStr(b); if (!d1 || !d2) return 5;
     return Math.max(1, Math.round((d2.getTime() - d1.getTime()) / 86400000));
   }
-  const NIGHTLY_RATE = 250; const CLEANING_FEE = 75; const SERVICE_FEE = 150;
+  const NIGHTLY_RATE = 280; const CLEANING_FEE = 75; const SERVICE_FEE = 150;
   const LANG_OPTIONS: { key: LangKey; label: string }[] = [
     { key: "en-US", label: "English (US)" }, { key: "en-UK", label: "English (UK)" },
     { key: "zh-HK", label: "\u7E41\u9AD4\u4E2D\u6587 (Hong Kong)" }, { key: "ja-JP", label: "\u65E5\u672C\u8A9E (Japan)" }, { key: "fr-FR", label: "Fran\u00E7ais (France)" },
@@ -137,7 +137,7 @@ export default function BookingConfirmationPage() {
         </section>
         <div className="page-BC_confirmed">
           <div className="page-BC_confirmed-icon">{"\u2713"}</div>
-          <h2 className="page-BC_confirmed-title">Booking confirmed!</h2>
+          <h2 className="page-BC_confirmed-title">Booking confirmed! (Ref: HK-2026-8492)</h2>
           <p className="page-BC_confirmed-subtitle">Your trip to Malibu Oceanfront Villa is booked.</p>
           <div className="page-BC_confirmed-details">
             <p><strong>Check-in:</strong> {checkIn}</p>
