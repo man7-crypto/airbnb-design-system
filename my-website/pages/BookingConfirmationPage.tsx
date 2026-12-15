@@ -29,7 +29,11 @@ export default function BookingConfirmationPage() {
     const d1 = parseDateStr(a); const d2 = parseDateStr(b); if (!d1 || !d2) return 5;
     return Math.max(1, Math.round((d2.getTime() - d1.getTime()) / 86400000));
   }
-  const NIGHTLY_RATE = 280; const CLEANING_FEE = 75; const SERVICE_FEE = 150;
+  const NIGHTLY_RATE = parseInt(params.get("price") || "280", 10); const CLEANING_FEE = 75; const SERVICE_FEE = 150;
+  const listingTitle = params.get("title") || "Shek O Cliffside Villa";
+  const listingLocation = params.get("location") || "Shek O, Hong Kong";
+  const listingRating = parseFloat(params.get("rating") || "4.96");
+  const listingReviews = parseInt(params.get("reviews") || "142", 10);
   const LANG_OPTIONS: { key: LangKey; label: string }[] = [
     { key: "en-US", label: "English (US)" }, { key: "en-UK", label: "English (UK)" },
     { key: "zh-HK", label: "\u7E41\u9AD4\u4E2D\u6587 (Hong Kong)" }, { key: "ja-JP", label: "\u65E5\u672C\u8A9E (Japan)" }, { key: "fr-FR", label: "Fran\u00E7ais (France)" },
@@ -138,7 +142,7 @@ export default function BookingConfirmationPage() {
         <div className="page-BC_confirmed">
           <div className="page-BC_confirmed-icon">{"\u2713"}</div>
           <h2 className="page-BC_confirmed-title">Booking confirmed! (Ref: HK-2026-8492)</h2>
-          <p className="page-BC_confirmed-subtitle">Your trip to Malibu Oceanfront Villa is booked.</p>
+          <p className="page-BC_confirmed-subtitle">Your trip to {listingTitle} is booked.</p>
           <div className="page-BC_confirmed-details">
             <p><strong>Check-in:</strong> {checkIn}</p>
             <p><strong>Checkout:</strong> {checkOut}</p>
@@ -146,7 +150,7 @@ export default function BookingConfirmationPage() {
             <p><strong>Total:</strong> {fmtPriceAttr(total, currency)}</p>
           </div>
           <div className="page-BC_summary-wrap">
-            <Card variant="summary" category="Entire villa" title="Malibu Oceanfront Villa" rating={4.9} reviewCount={128} isSuperhost={true} nightlyTotal={nightlyTotal} nights={nights} cleaningFee={CLEANING_FEE} serviceFee={SERVICE_FEE} total={total} />
+            <Card variant="summary" category="Entire villa" title={listingTitle} rating={listingRating} reviewCount={listingReviews} isSuperhost={true} nightlyTotal={nightlyTotal} nights={nights} cleaningFee={CLEANING_FEE} serviceFee={SERVICE_FEE} total={total} />
           </div>
           <Button variant="primary" size="m" onClick={() => { window.location.href = "/"; }}>Back to Home</Button>
         </div>
@@ -193,7 +197,7 @@ export default function BookingConfirmationPage() {
         </div>
         <div className="page-BC_right">
           <div className="page-BC_summary-wrap">
-            <Card variant="summary" category="Entire villa" title="Malibu Oceanfront Villa" rating={4.9} reviewCount={128} isSuperhost={true} nightlyTotal={nightlyTotal} nights={nights} cleaningFee={CLEANING_FEE} serviceFee={SERVICE_FEE} total={total} />
+            <Card variant="summary" category="Entire villa" title={listingTitle} rating={listingRating} reviewCount={listingReviews} isSuperhost={true} nightlyTotal={nightlyTotal} nights={nights} cleaningFee={CLEANING_FEE} serviceFee={SERVICE_FEE} total={total} />
           </div>
         </div>
       </div>

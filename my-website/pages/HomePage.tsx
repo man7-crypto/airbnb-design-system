@@ -65,7 +65,7 @@ export default function HomePage() {
   const [showSearch, setShowSearch] = useState(false);
   const [searchDest, setSearchDest] = useState("");
   const [appliedSearch, setAppliedSearch] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("beach");
+  const [selectedCategory, setSelectedCategory] = useState("all");
   const [wishlisted, setWishlisted] = useState<Set<string>>(new Set());
   const [feedback, setFeedback] = useState<string | null>(null);
   const [calMonth, setCalMonth] = useState(2);
@@ -97,7 +97,7 @@ export default function HomePage() {
   }, []);
 
   const filtered = LISTINGS.filter((l) => {
-    if (l.category !== selectedCategory) return false;
+    if (selectedCategory !== "all" && l.category !== selectedCategory) return false;
     if (appliedSearch && !l.location.toLowerCase().includes(appliedSearch.toLowerCase()) && !l.title.toLowerCase().includes(appliedSearch.toLowerCase())) return false;
     if (activeChips.has("superhost") && !l.isSuperhost) return false;
     if (activeChips.has("beachfront") && l.category !== "beach") return false;
@@ -111,7 +111,7 @@ export default function HomePage() {
   const toggleWishlist = useCallback((id: string) => {
     setWishlisted((prev) => { const n = new Set(prev); n.has(id) ? n.delete(id) : n.add(id); return n; });
   }, []);
-  const navigateToListing = () => { window.location.href = "/listing"; };
+  const navigateToListing = (listing: typeof LISTINGS[number]) => { window.location.href = `/listing?id=${encodeURIComponent(listing.id)}&title=${encodeURIComponent(listing.title)}&location=${encodeURIComponent(listing.location)}&price=${listing.pricePerNight}&rating=${listing.rating}&reviews=${listing.reviewCount}`; };
   const showFeedback = (msg: string) => { setFeedback(msg); setTimeout(() => setFeedback(null), 3000); };
   const handleLogoClick = useCallback(() => { window.location.href = "/"; }, []);
   const handleHostClick = useCallback(() => { showFeedback("Hosting mode preview"); }, []);
@@ -240,7 +240,7 @@ export default function HomePage() {
       </section>
 
       <section className="page-Home_categories" data-section="categories">
-        <Tabs items={[{ id: "beach", label: "Beach", content: null }, { id: "mountain", label: "Mountain", content: null }, { id: "city", label: "City", content: null }, { id: "cabin", label: "Cabin", content: null }]} defaultTab="beach" onTabChange={setSelectedCategory} />
+        <Tabs items={[{ id: "all", label: "All stays", content: null }, { id: "beach", label: "Beach", content: null }, { id: "mountain", label: "Mountain", content: null }, { id: "city", label: "City", content: null }, { id: "cabin", label: "Cabin", content: null }]} defaultTab="all" onTabChange={setSelectedCategory} />
         <div className="page-Home_chips-row">
           {CHIP_OPTIONS.map((chip) => (
             <Chips key={chip.id} label={chip.label} selected={activeChips.has(chip.id)} onClick={() => toggleChip(chip.id)} />
@@ -258,14 +258,16 @@ export default function HomePage() {
       {(appliedSearch || activeChips.size > 0) && (
         <div className="page-Home_results-summary">
           <span>Showing {filtered.length} curated stay{filtered.length !== 1 ? "s" : ""}</span>
-          <button type="button" className="page-Home_btn page-Home_btn--secondary" onClick={() => { setAppliedSearch(""); setSearchDest(""); setSelectedCategory("beach"); setActiveChips(new Set()); }}>Reset filters</button>
+          <button type="button" className="page-Home_btn page-Home_btn--secondary" onClick={() => { setAppliedSearch(""); setSearchDest(""); setSelectedCategory("all"); setActiveChips(new Set()); }}>Reset filters</button>
         </div>
       )}
 
       <section className="page-Home_listings" data-section="listings">
         {filtered.length === 0 ? <p>No stays found</p> : filtered.map((listing) => (
-          <div key={listing.id} data-currency-price={fmtPriceAttr(listing.pricePerNight, currency)} onClick={stopWishlistBubble}>
-            <Card variant="listing" title={listing.title} location={listing.location} pricePerNight={convertPrice(listing.pricePerNight, currency)} rating={listing.rating} reviewCount={listing.reviewCount} isSuperhost={listing.isSuperhost} isWishlisted={wishlisted.has(listing.id)} onWishlistClick={() => toggleWishlist(listing.id)} onClick={navigateToListing} />
+          <div key={listing.id} onClick={stopWishlistBubble}>
+            <div data-currency-price={fmtPriceAttr(listing.pricePerNight, currency)} onClick={() => navigateToListing(listing)}>
+            <Card variant="listing" title={listing.title} location={listing.location} pricePerNight={convertPrice(listing.pricePerNight, currency)} rating={listing.rating} reviewCount={listing.reviewCount} isSuperhost={listing.isSuperhost} isWishlisted={wishlisted.has(listing.id)} onWishlistClick={() => toggleWishlist(listing.id)} />
+            </div>
           </div>
         ))}
       </section>

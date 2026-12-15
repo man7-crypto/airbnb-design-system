@@ -17,7 +17,7 @@ export default function ListingDetailPage() {
   const CURRENCY_LABELS: Record<CurrencyCode, string> = { USD: "$", HKD: "HK$", EUR: "\u20AC", JPY: "\u00A5", GBP: "\u00A3" };
   const RATES: Record<CurrencyCode, number> = { USD: 1, HKD: 7.8, EUR: 0.92, JPY: 150, GBP: 0.79 };
   const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  const NIGHTLY_RATE = 280; const CLEANING_FEE = 75; const SERVICE_FEE = 150;
+  const NIGHTLY_RATE = parseInt(params.get("price") || "280", 10); const CLEANING_FEE = 75; const SERVICE_FEE = 150;
   const PHOTOS = [
     "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800&h=600&fit=crop",
     "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&h=400&fit=crop",
@@ -80,6 +80,8 @@ export default function ListingDetailPage() {
   const initialCheckIn = params.get("checkIn") || "Mar 15";
   const initialCheckOut = params.get("checkOut") || "Mar 20";
   const initialGuests = parseInt(params.get("guests") || "4", 10);
+  const listingParams = { title: params.get("title") || "Shek O Cliffside Villa", location: params.get("location") || "Shek O, Hong Kong", rating: parseFloat(params.get("rating") || "4.96"), reviewCount: parseInt(params.get("reviews") || "142", 10) };
+  const listingTitle = listingParams.location ? `${listingParams.title} \u00B7 ${listingParams.location}` : listingParams.title;
 
   useEffect(() => {
     const ci = parseDate(initialCheckIn); if (ci) { setCheckInMon(MONTH_NAMES[ci.month] ?? "Mar"); setCheckInDay(String(ci.day)); }
@@ -97,7 +99,7 @@ export default function ListingDetailPage() {
   const handleHostClick = useCallback(() => { showFeedback("Hosting mode preview"); }, []);
   const handleGlobeClick = useCallback(() => { setShowGlobe((v) => !v); setShowProfile(false); }, []);
   const handleProfileClick = useCallback(() => { setShowProfile((v) => !v); setShowGlobe(false); }, []);
-  const navigateToBooking = () => { window.location.href = `/booking?checkIn=${encodeURIComponent(checkIn)}&checkOut=${encodeURIComponent(checkOut)}&guests=${guests}`; };
+  const navigateToBooking = () => { window.location.href = `/booking?checkIn=${encodeURIComponent(checkIn)}&checkOut=${encodeURIComponent(checkOut)}&guests=${guests}&title=${encodeURIComponent(listingParams.title)}&location=${encodeURIComponent(listingParams.location)}&price=${NIGHTLY_RATE}&rating=${listingParams.rating}&reviews=${listingParams.reviewCount}`; };
   const prevMonth = () => setCalMonth((m) => (m <= 0 ? 11 : m - 1));
   const nextMonth = () => setCalMonth((m) => (m >= 11 ? 0 : m + 1));
   const pickCalDate = (day: number) => {
@@ -151,7 +153,7 @@ export default function ListingDetailPage() {
       </section>
 
       <section className="page-LD_title-section" data-section="title">
-        <h1 className="page-LD_title">Shek O Cliffside Villa · Shek O, Hong Kong</h1>
+        <h1 className="page-LD_title">{listingTitle}</h1>
         <p className="page-LD_subtitle">Entire coastal villa · 6 guests · 3 bedrooms · 4 beds · 3 baths</p>
       </section>
 
@@ -170,8 +172,8 @@ export default function ListingDetailPage() {
             <div className="page-LD_host-info"><h3>Hosted by Mei-Ling · Superhost · 8 years hosting</h3><p className="page-LD_host-stats">{"\u2605 4.96 · 142 reviews"}</p><p className="page-LD_host-bio">Welcome to my cliffside home! I grew up in Shek O and love sharing this hidden gem with travellers. Whether you want to hike Dragon\u2019s Back at sunrise or enjoy fresh seafood at the village, I\u2019ll make sure your stay is unforgettable.</p><p className="page-LD_host-details">Languages: English, Cantonese, Mandarin</p><p className="page-LD_host-details">Response time: within 30 mins</p></div>
           </section>
           <section className="page-LD_section" data-section="reviews">
-            <h2>{"\u2605 4.90 · 128 reviews"}</h2>
-            <Reviews variant="summary" overallRating={4.90} totalReviews={128} />
+            <h2>{"\u2605 " + listingParams.rating.toFixed(2) + " \u00B7 " + listingParams.reviewCount + " reviews"}</h2>
+            <Reviews variant="summary" overallRating={listingParams.rating} totalReviews={listingParams.reviewCount} />
             <div className="page-LD_reviews-grid">
               <Reviews variant="card" reviewerName="Alex" reviewDate="March 2026" comment="Absolutely stunning property! The ocean views are breathtaking and the villa is even better than the photos." />
               <Reviews variant="card" reviewerName="Maria" reviewDate="February 2026" comment="Perfect getaway. The pool area is incredible and the beach access is unbeatable." />
@@ -209,7 +211,7 @@ export default function ListingDetailPage() {
           <section className="page-LD_reserve-card" data-section="reserve">
             <div className="page-LD_reserve-price-row">
               <span data-currency-price={fmtPriceAttr(NIGHTLY_RATE, currency)}><strong className="page-LD_reserve-price-val">${convertPrice(NIGHTLY_RATE, currency)}</strong><span> night</span></span>
-              <span className="page-LD_reserve-rating">{"\u2605 4.90 · 128 reviews"}</span>
+              <span className="page-LD_reserve-rating">{"\u2605 " + listingParams.rating.toFixed(2) + " \u00B7 " + listingParams.reviewCount + " reviews"}</span>
             </div>
             <div className="page-LD_reserve-dates">
               <div className="page-LD_reserve-date-field" onClick={() => setOpenCal(openCal === "in" ? null : "in")}><span className="page-LD_reserve-field-label">CHECK-IN</span><span className="page-LD_reserve-field-val">{checkIn}</span></div>
