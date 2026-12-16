@@ -893,7 +893,7 @@ html {
 
 /* Anchor Where (Left), Calendar (Center), and Who (Right) Directly Under Search Bar */
 .page-Home_overlay-backdrop--blur {
-  padding-top: 128px !important;
+  padding-top: 118px !important;
   justify-content: center !important;
 }
 .page-Home_overlay-panel--compact {
@@ -928,4 +928,22 @@ html {
 .page-Home_search-wrap--expanded > * > * {
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16) !important;
   border-radius: 999px !important;
+}
+
+/* Keep All 4 Corners Cleanly Rounded on Scrollable Popup */
+.page-Home_overlay-panel--compact {
+  border-radius: 18px !important;
+  scrollbar-width: thin;
+  scrollbar-color: #DDDDDD transparent;
+}
+.page-Home_overlay-panel--compact::-webkit-scrollbar {
+  width: 6px;
+}
+.page-Home_overlay-panel--compact::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 14px 0;
+}
+.page-Home_overlay-panel--compact::-webkit-scrollbar-thumb {
+  background: #DDDDDD;
+  border-radius: 999px;
 }
