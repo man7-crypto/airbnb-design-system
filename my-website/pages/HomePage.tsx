@@ -216,9 +216,6 @@ export default function HomePage() {
                       </button>
                     );
                   })}
-                      </button>
-                    ),
-                  )}
                 </div>
                 <div className="page-Home_date-summary"><span>Check-in: {checkIn}</span><span>Check-out: {checkOut}</span></div>
                 <div className="page-Home_overlay-actions"><button type="button" className="page-Home_btn page-Home_btn--primary" onClick={() => setSearchTab(null)}>Done</button></div>
