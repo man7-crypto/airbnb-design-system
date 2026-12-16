@@ -134,8 +134,8 @@ export default function HomePage() {
     const el = e.target as HTMLElement;
     const btn = el.closest("button") || el;
     const txt = ((btn.textContent || "") + " " + (btn.getAttribute("aria-label") || "")).toLowerCase();
-    if (btn.className && String(btn.className).includes("search-btn")) {
-      setSearchTab((prev) => (prev ? null : "bar"));
+    if (btn.closest("button")?.querySelector("svg") || (btn.className && String(btn.className).includes("search-btn"))) {
+      setSearchTab("bar");
     } else if (txt.includes("check") || txt.includes("week") || txt.includes("date")) {
       setPickingCheckout(false);
       setSearchTab("dates");
@@ -163,13 +163,29 @@ export default function HomePage() {
 
       {searchTab && (
         <div className="page-Home_overlay-backdrop page-Home_overlay-backdrop--blur" onClick={() => setSearchTab(null)}>
-          {searchTab && (
+          {searchTab === "bar" ? (
+            <div className="page-Home_engulf-bar" onClick={(e) => e.stopPropagation()}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF385C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4.35-4.35" /></svg>
+              <input
+                autoFocus
+                className="page-Home_engulf-input"
+                placeholder="Where do you want to go? (e.g. Hong Kong, Kyoto, Niseko, Taiwan...)"
+                value={searchDest}
+                onChange={(e) => { setSearchDest(e.target.value); setAppliedSearch(e.target.value); }}
+                onKeyDown={(e) => { if (e.key === "Enter") setSearchTab(null); }}
+              />
+              {searchDest && (
+                <button type="button" className="page-Home_btn page-Home_btn--tertiary" onClick={() => { setSearchDest(""); setAppliedSearch(""); }}>Clear</button>
+              )}
+              <button type="button" className="page-Home_engulf-submit" onClick={() => setSearchTab(null)}>Search</button>
+            </div>
+          ) : (
           <div className="page-Home_overlay-panel page-Home_overlay-panel--compact" onClick={(e) => e.stopPropagation()}>
             <div className="page-Home_overlay-header">
               <h2>{searchTab === "where" ? "Where to?" : searchTab === "dates" ? (pickingCheckout ? "Select check-out" : "Select check-in") : searchTab === "guests" ? "Who is coming?" : "Search stays"}</h2>
               <button type="button" className="page-Home_btn page-Home_btn--tertiary" onClick={() => setSearchTab(null)}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6L6 18M6 6l12 12" /></svg></button>
             </div>
-            {(searchTab === "where" || searchTab === "bar") && (
+            {searchTab === "where" && (
               <div className="page-Home_overlay-section">
                 <input className="page-Home_input" placeholder="Search destinations" value={searchDest} onChange={(e) => { setSearchDest(e.target.value); setAppliedSearch(e.target.value); }} />
                 {Object.entries(CONTINENTS).map(([cont, countries]) => (

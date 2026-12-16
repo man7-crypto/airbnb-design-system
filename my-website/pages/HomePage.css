@@ -785,3 +785,55 @@ html {
 .page-Home_overlay-panel--compact { max-width: 390px !important; width: 92% !important; padding: 20px 24px !important; border-radius: 16px !important; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18) !important; }
 
 .page-Home_overlay-backdrop--blur { align-items: flex-start !important; padding-top: 108px !important; }
+
+/* Engulfing Expanded Search Bar & Red Circle Calendar Endpoints */
+.page-Home_engulf-bar {
+  width: min(760px, 92vw);
+  background: #FFFFFF;
+  border-radius: 999px;
+  padding: 12px 14px 12px 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  animation: overlayPanelIn 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  margin-top: -86px;
+  position: relative;
+  z-index: 80;
+}
+.page-Home_engulf-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  color: #222222;
+  background: transparent;
+}
+.page-Home_engulf-submit {
+  background: #FF385C;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 999px;
+  padding: 11px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.page-Home_cal-day {
+  width: 38px !important;
+  height: 38px !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 50% !important;
+  margin: 0 auto !important;
+}
+.page-Home_cal-day.page-Home_btn--primary {
+  background: #FF385C !important;
+  color: #FFFFFF !important;
+  border-color: #FF385C !important;
+  font-weight: 700 !important;
+  box-shadow: 0 2px 8px rgba(255, 56, 92, 0.35) !important;
+}
