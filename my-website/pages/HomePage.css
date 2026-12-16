@@ -774,3 +774,9 @@ html {
   .page-Home_footer-cols, .page-LD_footer-cols, .page-BC_footer-cols { grid-template-columns: 1fr !important; gap: 20px !important; padding: 24px 16px !important; }
   .page-Home_footer-bottom, .page-LD_footer-bottom, .page-BC_footer-bottom { flex-direction: column; gap: 12px; padding: 20px 16px !important; }
 }
+
+/* Segmented Search Popups & Blur */
+.page-Home_search-wrap { transition: transform 220ms cubic-bezier(0.2, 0, 0, 1), box-shadow 220ms ease; border-radius: 999px; position: relative; z-index: 60; }
+.page-Home_search-wrap--expanded { transform: scale(1.05); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16); background: #FFFFFF; }
+.page-Home_overlay-backdrop--blur { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); background: rgba(0, 0, 0, 0.25) !important; z-index: 50; }
+.page-Home_overlay-panel--compact { max-width: 390px !important; width: 92% !important; padding: 20px 24px !important; border-radius: 16px !important; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18) !important; }

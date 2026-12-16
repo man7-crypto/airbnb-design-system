@@ -62,7 +62,13 @@ export default function HomePage() {
   const [language, setLanguage] = useState<LangKey>("en-US");
   const [showGlobe, setShowGlobe] = useState(false);
   const [showProfile, setShowProfile] = useState(false);
-  const [showSearch, setShowSearch] = useState(false);
+  const [searchTab, setSearchTab] = useState<null | "where" | "dates" | "guests">(null);
+  const CONTINENTS: Record<string, string[]> = {
+    Asia: ["Hong Kong", "Japan", "Taiwan", "South Korea"],
+    Europe: ["France", "Italy", "United Kingdom", "Switzerland"],
+    "North America": ["United States", "Canada"],
+    Oceania: ["Australia", "New Zealand"]
+  };
   const [searchDest, setSearchDest] = useState("");
   const [appliedSearch, setAppliedSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
@@ -117,8 +123,13 @@ export default function HomePage() {
   const handleHostClick = useCallback(() => { showFeedback("Hosting mode preview"); }, []);
   const handleGlobeClick = useCallback(() => { setShowGlobe((v) => !v); setShowProfile(false); }, []);
   const handleProfileClick = useCallback(() => { setShowProfile((v) => !v); setShowGlobe(false); }, []);
-  const handleOpenSearch = useCallback(() => { setShowSearch(true); }, []);
-  const pickDest = (d: string) => { setSearchDest(d); setAppliedSearch(d); setShowSearch(false); };
+  const handleSegmentClick = useCallback((e: React.MouseEvent) => {
+    const txt = ((e.target as HTMLElement).textContent || "").toLowerCase();
+    if (txt.includes("check")) setSearchTab("dates");
+    else if (txt.includes("who") || txt.includes("guest")) setSearchTab("guests");
+    else setSearchTab("where");
+  }, []);
+  const pickDest = (d: string) => { setSearchDest(d); setAppliedSearch(d); setSearchTab(null); };
   const prevMonth = () => setCalMonth((m) => (m <= 0 ? 11 : m - 1));
   const nextMonth = () => setCalMonth((m) => (m >= 11 ? 0 : m + 1));
   const pickCheckIn = (day: number) => {
@@ -132,64 +143,68 @@ export default function HomePage() {
     <main className="page-Home" data-currency={currency}>
       {feedback && <div className="page-Home_feedback">{feedback}</div>}
 
-      {showSearch && (
-        <div className="page-Home_overlay-backdrop" onClick={() => setShowSearch(false)}>
-          <div className="page-Home_overlay-panel" onClick={(e) => e.stopPropagation()}>
+      {searchTab && (
+        <div className="page-Home_overlay-backdrop page-Home_overlay-backdrop--blur" onClick={() => setSearchTab(null)}>
+          <div className="page-Home_overlay-panel page-Home_overlay-panel--compact" onClick={(e) => e.stopPropagation()}>
             <div className="page-Home_overlay-header">
-              <h2>Search stays</h2>
-              <button type="button" className="page-Home_btn page-Home_btn--tertiary" onClick={() => setShowSearch(false)}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6L6 18M6 6l12 12" /></svg></button>
+              <h2>{searchTab === "where" ? "Where to?" : searchTab === "dates" ? "Select dates" : "Who is coming?"}</h2>
+              <button type="button" className="page-Home_btn page-Home_btn--tertiary" onClick={() => setSearchTab(null)}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6L6 18M6 6l12 12" /></svg></button>
             </div>
-            <div className="page-Home_overlay-section">
-              <h3>Where</h3>
-              <input className="page-Home_input" placeholder="Search destinations" value={searchDest} onChange={(e) => setSearchDest(e.target.value)} />
-              <div className="page-Home_preset-row">
-                <span className="page-Home_tag" onClick={() => pickDest("Hong Kong")}>Hong Kong</span>
-                <span className="page-Home_tag" onClick={() => pickDest("Hokkaido")}>Hokkaido</span>
-                <span className="page-Home_tag" onClick={() => pickDest("Taiwan")}>Taiwan</span>
-                <span className="page-Home_tag" onClick={() => pickDest("Tokyo")}>Tokyo</span>
-              </div>
-            </div>
-            <div className="page-Home_overlay-section">
-              <h3>Check-in &amp; Check-out</h3>
-              <div className="page-Home_cal-nav">
-                <button type="button" className="page-Home_btn page-Home_btn--tertiary" onClick={prevMonth}>{"\u2039"}</button>
-                <span>{MONTH_NAMES[calMonth]} 2026</span>
-                <button type="button" className="page-Home_btn page-Home_btn--tertiary" onClick={nextMonth}>{"\u203A"}</button>
-              </div>
-              <div className="page-Home_cal-grid">
-                {["S", "M", "T", "W", "T", "F", "S"].map((d, i) => (<span key={`h-${i}`} className="page-Home_cal-dow">{d}</span>))}
-                {calWeeks.flat().map((day, i) =>
-                  day === null ? <span key={`e-${i}`} /> : (
-                    <button key={`d-${i}`} type="button"
-                      className={`page-Home_btn ${fmtShort(calMonth, day) === checkIn || fmtShort(calMonth, day) === checkOut ? "page-Home_btn--primary" : "page-Home_btn--secondary"} page-Home_cal-day`}
-                      onClick={() => { const d = fmtShort(calMonth, day); d < checkIn || calcNights(checkIn, d) < 1 ? pickCheckIn(day) : pickCheckOut(day); }}>
-                      {String(day)}
-                    </button>
-                  ),
-                )}
-              </div>
-              <div className="page-Home_date-summary"><span>Check-in: {checkIn}</span><span>Check-out: {checkOut}</span></div>
-            </div>
-            <div className="page-Home_overlay-section">
-              <h3>Who</h3>
-              {[
-                { label: "Adults", val: adults, set: setAdults, min: 1, max: 16 },
-                { label: "Children", val: children, set: setChildren, min: 0, max: 10 },
-                { label: "Infants", val: infants, set: setInfants, min: 0, max: 5 },
-              ].map((g) => (
-                <div className="page-Home_stepper-row" key={g.label}>
-                  <span>{g.label}</span>
-                  <div className="page-Home_stepper-btns">
-                    <button type="button" className="page-Home_btn page-Home_btn--secondary" onClick={() => g.set((v: number) => Math.max(g.min, v - 1))}>{"\u2212"}</button>
-                    <span className="page-Home_stepper-val">{g.val}</span>
-                    <button type="button" className="page-Home_btn page-Home_btn--secondary" onClick={() => g.set((v: number) => Math.min(g.max, v + 1))}>+</button>
+            {searchTab === "where" && (
+              <div className="page-Home_overlay-section">
+                <input className="page-Home_input" placeholder="Search destinations" value={searchDest} onChange={(e) => { setSearchDest(e.target.value); setAppliedSearch(e.target.value); }} />
+                {Object.entries(CONTINENTS).map(([cont, countries]) => (
+                  <div key={cont} style={{ marginTop: 10 }}>
+                    <div style={{ fontSize: 12, fontWeight: 600, color: "#717171", marginBottom: 6 }}>{cont}</div>
+                    <div className="page-Home_preset-row">
+                      {countries.map((c) => (<span key={c} className="page-Home_tag" onClick={() => pickDest(c)}>{c}</span>))}
+                    </div>
                   </div>
+                ))}
+              </div>
+            )}
+            {searchTab === "dates" && (
+              <div className="page-Home_overlay-section">
+                <div className="page-Home_cal-nav">
+                  <button type="button" className="page-Home_btn page-Home_btn--tertiary" onClick={prevMonth}>{"\u2039"}</button>
+                  <span>{MONTH_NAMES[calMonth]} 2026</span>
+                  <button type="button" className="page-Home_btn page-Home_btn--tertiary" onClick={nextMonth}>{"\u203A"}</button>
                 </div>
-              ))}
-            </div>
-            <div className="page-Home_overlay-actions">
-              <button type="button" className="page-Home_btn page-Home_btn--primary" onClick={() => setShowSearch(false)}>Search</button>
-            </div>
+                <div className="page-Home_cal-grid">
+                  {["S", "M", "T", "W", "T", "F", "S"].map((d, i) => (<span key={`h-${i}`} className="page-Home_cal-dow">{d}</span>))}
+                  {calWeeks.flat().map((day, i) =>
+                    day === null ? <span key={`e-${i}`} /> : (
+                      <button key={`d-${i}`} type="button"
+                        className={`page-Home_btn ${fmtShort(calMonth, day) === checkIn || fmtShort(calMonth, day) === checkOut ? "page-Home_btn--primary" : "page-Home_btn--secondary"} page-Home_cal-day`}
+                        onClick={() => { const d = fmtShort(calMonth, day); d < checkIn || calcNights(checkIn, d) < 1 ? pickCheckIn(day) : pickCheckOut(day); }}>
+                        {String(day)}
+                      </button>
+                    ),
+                  )}
+                </div>
+                <div className="page-Home_date-summary"><span>Check-in: {checkIn}</span><span>Check-out: {checkOut}</span></div>
+                <div className="page-Home_overlay-actions"><button type="button" className="page-Home_btn page-Home_btn--primary" onClick={() => setSearchTab(null)}>Done</button></div>
+              </div>
+            )}
+            {searchTab === "guests" && (
+              <div className="page-Home_overlay-section">
+                {[
+                  { label: "Adults", val: adults, set: setAdults, min: 1, max: 16 },
+                  { label: "Children", val: children, set: setChildren, min: 0, max: 10 },
+                  { label: "Infants", val: infants, set: setInfants, min: 0, max: 5 },
+                ].map((g) => (
+                  <div className="page-Home_stepper-row" key={g.label}>
+                    <span>{g.label}</span>
+                    <div className="page-Home_stepper-btns">
+                      <button type="button" className="page-Home_btn page-Home_btn--secondary" onClick={() => g.set((v: number) => Math.max(g.min, v - 1))}>{"\u2212"}</button>
+                      <span className="page-Home_stepper-val">{g.val}</span>
+                      <button type="button" className="page-Home_btn page-Home_btn--secondary" onClick={() => g.set((v: number) => Math.min(g.max, v + 1))}>+</button>
+                    </div>
+                  </div>
+                ))}
+                <div className="page-Home_overlay-actions"><button type="button" className="page-Home_btn page-Home_btn--primary" onClick={() => setSearchTab(null)}>Done</button></div>
+              </div>
+            )}
           </div>
         </div>
       )}
@@ -201,7 +216,7 @@ export default function HomePage() {
           </svg>
           <span className="page-Home_wordmark" style={{ color: "#FF385C", fontWeight: 700, letterSpacing: "-0.03em", fontSize: "21px" }}>airbnb</span>
         </button>
-        <div className="page-Home_search-wrap"><Navigation variant="expanded" onSearchClick={handleOpenSearch} /></div>
+        <div className={"page-Home_search-wrap" + (searchTab ? " page-Home_search-wrap--expanded" : "")} onClickCapture={handleSegmentClick}><Navigation variant="expanded" onSearchClick={() => {}} /></div>
         <div className="page-Home_actions">
           <button className="page-Home_host-btn" type="button" onClick={handleHostClick}>Become a Host</button>
           <button className="page-Home_globe-btn" type="button" aria-label="Choose language" onClick={handleGlobeClick}>
