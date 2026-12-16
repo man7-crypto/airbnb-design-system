@@ -64,6 +64,12 @@ export default function HomePage() {
   const [showProfile, setShowProfile] = useState(false);
   const [searchTab, setSearchTab] = useState<null | "where" | "dates" | "guests" | "bar">(null);
   const [pickingCheckout, setPickingCheckout] = useState(false);
+  const toDayVal = (s: string) => {
+    const parts = s.split(" ");
+    const m = MONTH_NAMES.indexOf(parts[0] || "");
+    const d = parseInt(parts[1] || "0", 10);
+    return (m >= 0 ? m : 0) * 100 + d;
+  };
   const CONTINENTS: Record<string, string[]> = {
     Asia: ["Hong Kong", "Japan", "Taiwan", "South Korea"],
     Europe: ["France", "Italy", "United Kingdom", "Switzerland"],
@@ -157,13 +163,13 @@ export default function HomePage() {
 
       {searchTab && (
         <div className="page-Home_overlay-backdrop page-Home_overlay-backdrop--blur" onClick={() => setSearchTab(null)}>
-          {searchTab !== "bar" && (
+          {searchTab && (
           <div className="page-Home_overlay-panel page-Home_overlay-panel--compact" onClick={(e) => e.stopPropagation()}>
             <div className="page-Home_overlay-header">
               <h2>{searchTab === "where" ? "Where to?" : searchTab === "dates" ? (pickingCheckout ? "Select check-out" : "Select check-in") : searchTab === "guests" ? "Who is coming?" : "Search stays"}</h2>
               <button type="button" className="page-Home_btn page-Home_btn--tertiary" onClick={() => setSearchTab(null)}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6L6 18M6 6l12 12" /></svg></button>
             </div>
-            {searchTab === "where" && (
+            {(searchTab === "where" || searchTab === "bar") && (
               <div className="page-Home_overlay-section">
                 <input className="page-Home_input" placeholder="Search destinations" value={searchDest} onChange={(e) => { setSearchDest(e.target.value); setAppliedSearch(e.target.value); }} />
                 {Object.entries(CONTINENTS).map(([cont, countries]) => (
@@ -190,9 +196,9 @@ export default function HomePage() {
                     const dStr = fmtShort(calMonth, day);
                     const isStart = dStr === checkIn;
                     const isEnd = dStr === checkOut;
-                    const dObj = parseDateStr(dStr);
-                    const sObj = parseDateStr(checkIn);
-                    const eObj = parseDateStr(checkOut);
+                    const dObj = toDayVal(dStr);
+                    const sObj = toDayVal(checkIn);
+                    const eObj = toDayVal(checkOut);
                     const inRange = !!(dObj && sObj && eObj && dObj > sObj && dObj < eObj);
                     return (
                       <button key={`d-${i}`} type="button"
