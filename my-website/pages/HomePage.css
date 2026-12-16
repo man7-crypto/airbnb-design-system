@@ -837,3 +837,56 @@ html {
   font-weight: 700 !important;
   box-shadow: 0 2px 8px rgba(255, 56, 92, 0.35) !important;
 }
+
+/* Tidy Left-Aligned Bordered Country List & Origin-Right Search Expansion */
+.page-Home_search-wrap button, .page-Home_search-wrap span { white-space: nowrap; }
+.page-Home_search-wrap--hidden { opacity: 0 !important; pointer-events: none !important; transition: opacity 120ms ease; }
+
+@keyframes expandFromSearchCircle {
+  0% { opacity: 0.4; transform: scaleX(0.14); }
+  100% { opacity: 1; transform: scaleX(1); }
+}
+.page-Home_engulf-bar {
+  transform-origin: right center !important;
+  animation: expandFromSearchCircle 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+  margin-top: -92px !important;
+}
+
+.page-Home_continent-group {
+  margin-top: 14px;
+  text-align: left;
+}
+.page-Home_continent-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #717171;
+  margin-bottom: 6px;
+  text-align: left;
+}
+.page-Home_country-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.page-Home_country-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #222222;
+  background: #FFFFFF;
+  border: 1px solid #EBEBEB;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+.page-Home_country-row:hover {
+  background: #F7F7F7;
+  border-color: #222222;
+}

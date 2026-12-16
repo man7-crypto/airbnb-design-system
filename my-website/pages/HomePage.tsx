@@ -189,10 +189,17 @@ export default function HomePage() {
               <div className="page-Home_overlay-section">
                 <input className="page-Home_input" placeholder="Search destinations" value={searchDest} onChange={(e) => { setSearchDest(e.target.value); setAppliedSearch(e.target.value); }} />
                 {Object.entries(CONTINENTS).map(([cont, countries]) => (
-                  <div key={cont} style={{ marginTop: 10 }}>
-                    <div style={{ fontSize: 12, fontWeight: 600, color: "#717171", marginBottom: 6 }}>{cont}</div>
-                    <div className="page-Home_preset-row">
-                      {countries.map((c) => (<span key={c} className="page-Home_tag" onClick={() => pickDest(c)}>{c}</span>))}
+                  <div key={cont} className="page-Home_continent-group">
+                    <div className="page-Home_continent-title">{cont}</div>
+                    <div className="page-Home_country-list">
+                      {countries.map((c) => (
+                        <button key={c} type="button" className="page-Home_country-row" onClick={() => pickDest(c)}>
+                          <span>{c}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ))}
                     </div>
                   </div>
                 ))}
@@ -274,7 +281,7 @@ export default function HomePage() {
           </svg>
           <span className="page-Home_wordmark" style={{ color: "#FF385C", fontWeight: 700, letterSpacing: "-0.03em", fontSize: "21px" }}>airbnb</span>
         </button>
-        <div className={"page-Home_search-wrap" + (searchTab ? " page-Home_search-wrap--expanded" : "")} onClickCapture={handleSegmentClick}><Navigation variant="expanded" onSearchClick={() => {}} /></div>
+        <div className={"page-Home_search-wrap" + (searchTab === "bar" ? " page-Home_search-wrap--hidden" : searchTab ? " page-Home_search-wrap--expanded" : "")} onClickCapture={handleSegmentClick}><Navigation variant="expanded" onSearchClick={() => {}} /></div>
         <div className="page-Home_actions">
           <button className="page-Home_host-btn" type="button" onClick={handleHostClick}>Become a Host</button>
           <button className="page-Home_globe-btn" type="button" aria-label="Choose language" onClick={handleGlobeClick}>
