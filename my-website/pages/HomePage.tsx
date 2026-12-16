@@ -203,7 +203,6 @@ export default function HomePage() {
                     </div>
                   </div>
                 ))}
-              </div>
             )}
             {searchTab === "dates" && (
               <div className="page-Home_overlay-section">
