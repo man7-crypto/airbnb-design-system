@@ -780,3 +780,5 @@ html {
 .page-Home_search-wrap--expanded { transform: scale(1.05); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16); background: #FFFFFF; }
 .page-Home_overlay-backdrop--blur { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); background: rgba(0, 0, 0, 0.25) !important; z-index: 50; }
 .page-Home_overlay-panel--compact { max-width: 390px !important; width: 92% !important; padding: 20px 24px !important; border-radius: 16px !important; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18) !important; }
+
+.page-Home_overlay-backdrop--blur { align-items: flex-start !important; padding-top: 108px !important; }
