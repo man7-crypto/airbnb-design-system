@@ -947,3 +947,6 @@ html {
   background: #DDDDDD;
   border-radius: 999px;
 }
+
+.page-Home_overlay-panel--compact { scrollbar-width: none !important; -ms-overflow-style: none !important; }
+.page-Home_overlay-panel--compact::-webkit-scrollbar { display: none !important; }
