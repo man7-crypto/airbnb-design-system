@@ -2,6 +2,7 @@
   max-width: 1200px;
   margin: 0 auto;
   padding: 24px 40px 40px;
+  min-height: 100dvh;
 }
 
 html {
@@ -16,6 +17,25 @@ html {
   text-align: center;
   margin-bottom: 12px;
   font-size: 14px;
+}
+
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.28); }
+  75% { transform: scale(0.92); }
+  100% { transform: scale(1); }
+}
+@keyframes popoverIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes overlayFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes overlayPanelIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
 }
 
 .page-Home_nav-header {
@@ -240,9 +260,13 @@ html {
   padding: 8px 12px;
   border-radius: 20px;
   color: #222;
+  transition: transform 140ms cubic-bezier(0.2, 0, 0, 1), background-color 150ms ease;
 }
 .page-Home_host-btn:hover {
   background: #f0f0f0;
+}
+.page-Home_host-btn:active {
+  transform: scale(0.96);
 }
 
 .page-Home_globe-btn {
@@ -256,9 +280,13 @@ html {
   align-items: center;
   justify-content: center;
   color: #222;
+  transition: transform 140ms cubic-bezier(0.2, 0, 0, 1), background-color 150ms ease;
 }
 .page-Home_globe-btn:hover {
   background: #f0f0f0;
+}
+.page-Home_globe-btn:active {
+  transform: scale(0.96);
 }
 
 .page-Home_profile-pill {
@@ -270,10 +298,13 @@ html {
   border-radius: 20px;
   padding: 5px 5px 5px 12px;
   cursor: pointer;
-  transition: box-shadow 0.2s;
+  transition: transform 140ms cubic-bezier(0.2, 0, 0, 1), box-shadow 0.2s;
 }
 .page-Home_profile-pill:hover {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+.page-Home_profile-pill:active {
+  transform: scale(0.96);
 }
 
 .page-Home_avatar {
