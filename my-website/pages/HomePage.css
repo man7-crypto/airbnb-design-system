@@ -429,7 +429,7 @@ html {
 }
 
 /* ╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝
-   Listings grid �?real Unsplash photos + visible prices
+   Listings grid �?real Unsplash photos + visible prices
    ╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝ */
 .page-Home_listings {
   display: grid;
@@ -493,7 +493,7 @@ html {
 
 
 /* ╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝
-   Search overlay �?dimmed backdrop + centered white card
+   Search overlay �?dimmed backdrop + centered white card
    ╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝╝ */
 .page-Home_overlay-backdrop {
   position: fixed;
@@ -777,7 +777,8 @@ html {
 
 /* Segmented Search Popups & Blur */
 .page-Home_search-wrap { transition: transform 220ms cubic-bezier(0.2, 0, 0, 1), box-shadow 220ms ease; border-radius: 999px; position: relative; z-index: 60; }
-.page-Home_search-wrap--expanded { transform: scale(1.05); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16); background: #FFFFFF; }
+.page-Home_search-wrap--expanded { transform: scale(1.04); background: transparent !important; box-shadow: none !important; }
+.page-Home_search-wrap--expanded > * { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18) !important; border-radius: 999px !important; }
 .page-Home_overlay-backdrop--blur { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); background: rgba(0, 0, 0, 0.25) !important; z-index: 50; }
 .page-Home_overlay-panel--compact { max-width: 390px !important; width: 92% !important; padding: 20px 24px !important; border-radius: 16px !important; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18) !important; }
 

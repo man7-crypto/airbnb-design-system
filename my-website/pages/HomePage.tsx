@@ -124,8 +124,10 @@ export default function HomePage() {
   const handleGlobeClick = useCallback(() => { setShowGlobe((v) => !v); setShowProfile(false); }, []);
   const handleProfileClick = useCallback(() => { setShowProfile((v) => !v); setShowGlobe(false); }, []);
   const handleSegmentClick = useCallback((e: React.MouseEvent) => {
-    const txt = ((e.target as HTMLElement).textContent || "").toLowerCase();
-    if (txt.includes("check")) setSearchTab("dates");
+    const el = e.target as HTMLElement;
+    const btn = el.closest("button") || el;
+    const txt = ((btn.textContent || "") + " " + (btn.getAttribute("aria-label") || "")).toLowerCase();
+    if (txt.includes("check") || txt.includes("week") || txt.includes("date")) setSearchTab("dates");
     else if (txt.includes("who") || txt.includes("guest")) setSearchTab("guests");
     else setSearchTab("where");
   }, []);
