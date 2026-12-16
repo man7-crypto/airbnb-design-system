@@ -893,7 +893,7 @@ html {
 
 /* Anchor Where (Left), Calendar (Center), and Who (Right) Directly Under Search Bar */
 .page-Home_overlay-backdrop--blur {
-  padding-top: 112px !important;
+  padding-top: 128px !important;
   justify-content: center !important;
 }
 .page-Home_overlay-panel--compact {
@@ -915,4 +915,17 @@ html {
     transform: translateX(185px);
     transform-origin: top right;
   }
+}
+
+/* Remove Outer White Shell Around Search Bar & Clear Bottom Edge */
+.page-Home_search-wrap .ds-navigation,
+.page-Home_search-wrap--expanded .ds-navigation {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+.page-Home_search-wrap--expanded > * > * {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16) !important;
+  border-radius: 999px !important;
 }
