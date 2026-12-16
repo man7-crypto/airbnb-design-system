@@ -890,3 +890,29 @@ html {
   background: #F7F7F7;
   border-color: #222222;
 }
+
+/* Anchor Where (Left), Calendar (Center), and Who (Right) Directly Under Search Bar */
+.page-Home_overlay-backdrop--blur {
+  padding-top: 94px !important;
+  justify-content: center !important;
+}
+.page-Home_overlay-panel--compact {
+  margin-top: 0 !important;
+  max-height: 74vh !important;
+  overflow-y: auto !important;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease;
+}
+@media (min-width: 769px) {
+  .page-Home_overlay-panel--where {
+    transform: translateX(-185px);
+    transform-origin: top left;
+  }
+  .page-Home_overlay-panel--dates {
+    transform: translateX(0);
+    transform-origin: top center;
+  }
+  .page-Home_overlay-panel--guests {
+    transform: translateX(185px);
+    transform-origin: top right;
+  }
+}

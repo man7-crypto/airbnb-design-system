@@ -180,7 +180,7 @@ export default function HomePage() {
               <button type="button" className="page-Home_engulf-submit" onClick={() => setSearchTab(null)}>Search</button>
             </div>
           ) : (
-          <div className="page-Home_overlay-panel page-Home_overlay-panel--compact" onClick={(e) => e.stopPropagation()}>
+          <div className={`page-Home_overlay-panel page-Home_overlay-panel--compact page-Home_overlay-panel--${searchTab}`} onClick={(e) => e.stopPropagation()}>
             <div className="page-Home_overlay-header">
               <h2>{searchTab === "where" ? "Where to?" : searchTab === "dates" ? (pickingCheckout ? "Select check-out" : "Select check-in") : searchTab === "guests" ? "Who is coming?" : "Search stays"}</h2>
               <button type="button" className="page-Home_btn page-Home_btn--tertiary" onClick={() => setSearchTab(null)}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6L6 18M6 6l12 12" /></svg></button>
