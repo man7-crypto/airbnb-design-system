@@ -893,7 +893,7 @@ html {
 
 /* Anchor Where (Left), Calendar (Center), and Who (Right) Directly Under Search Bar */
 .page-Home_overlay-backdrop--blur {
-  padding-top: 94px !important;
+  padding-top: 112px !important;
   justify-content: center !important;
 }
 .page-Home_overlay-panel--compact {
