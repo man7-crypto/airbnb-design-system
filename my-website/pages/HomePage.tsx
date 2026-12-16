@@ -62,7 +62,8 @@ export default function HomePage() {
   const [language, setLanguage] = useState<LangKey>("en-US");
   const [showGlobe, setShowGlobe] = useState(false);
   const [showProfile, setShowProfile] = useState(false);
-  const [searchTab, setSearchTab] = useState<null | "where" | "dates" | "guests">(null);
+  const [searchTab, setSearchTab] = useState<null | "where" | "dates" | "guests" | "bar">(null);
+  const [pickingCheckout, setPickingCheckout] = useState(false);
   const CONTINENTS: Record<string, string[]> = {
     Asia: ["Hong Kong", "Japan", "Taiwan", "South Korea"],
     Europe: ["France", "Italy", "United Kingdom", "Switzerland"],
@@ -127,9 +128,18 @@ export default function HomePage() {
     const el = e.target as HTMLElement;
     const btn = el.closest("button") || el;
     const txt = ((btn.textContent || "") + " " + (btn.getAttribute("aria-label") || "")).toLowerCase();
-    if (txt.includes("check") || txt.includes("week") || txt.includes("date")) setSearchTab("dates");
-    else if (txt.includes("who") || txt.includes("guest")) setSearchTab("guests");
-    else setSearchTab("where");
+    if (btn.className && String(btn.className).includes("search-btn")) {
+      setSearchTab((prev) => (prev ? null : "bar"));
+    } else if (txt.includes("check") || txt.includes("week") || txt.includes("date")) {
+      setPickingCheckout(false);
+      setSearchTab("dates");
+    } else if (txt.includes("who") || txt.includes("guest")) {
+      setSearchTab("guests");
+    } else if (txt.includes("where") || txt.includes("anywhere")) {
+      setSearchTab("where");
+    } else {
+      setSearchTab("bar");
+    }
   }, []);
   const pickDest = (d: string) => { setSearchDest(d); setAppliedSearch(d); setSearchTab(null); };
   const prevMonth = () => setCalMonth((m) => (m <= 0 ? 11 : m - 1));
@@ -147,9 +157,10 @@ export default function HomePage() {
 
       {searchTab && (
         <div className="page-Home_overlay-backdrop page-Home_overlay-backdrop--blur" onClick={() => setSearchTab(null)}>
+          {searchTab !== "bar" && (
           <div className="page-Home_overlay-panel page-Home_overlay-panel--compact" onClick={(e) => e.stopPropagation()}>
             <div className="page-Home_overlay-header">
-              <h2>{searchTab === "where" ? "Where to?" : searchTab === "dates" ? "Select dates" : "Who is coming?"}</h2>
+              <h2>{searchTab === "where" ? "Where to?" : searchTab === "dates" ? (pickingCheckout ? "Select check-out" : "Select check-in") : searchTab === "guests" ? "Who is coming?" : "Search stays"}</h2>
               <button type="button" className="page-Home_btn page-Home_btn--tertiary" onClick={() => setSearchTab(null)}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6L6 18M6 6l12 12" /></svg></button>
             </div>
             {searchTab === "where" && (
@@ -174,12 +185,37 @@ export default function HomePage() {
                 </div>
                 <div className="page-Home_cal-grid">
                   {["S", "M", "T", "W", "T", "F", "S"].map((d, i) => (<span key={`h-${i}`} className="page-Home_cal-dow">{d}</span>))}
-                  {calWeeks.flat().map((day, i) =>
-                    day === null ? <span key={`e-${i}`} /> : (
+                  {calWeeks.flat().map((day, i) => {
+                    if (day === null) return <span key={`e-${i}`} />;
+                    const dStr = fmtShort(calMonth, day);
+                    const isStart = dStr === checkIn;
+                    const isEnd = dStr === checkOut;
+                    const dObj = parseDateStr(dStr);
+                    const sObj = parseDateStr(checkIn);
+                    const eObj = parseDateStr(checkOut);
+                    const inRange = !!(dObj && sObj && eObj && dObj > sObj && dObj < eObj);
+                    return (
                       <button key={`d-${i}`} type="button"
-                        className={`page-Home_btn ${fmtShort(calMonth, day) === checkIn || fmtShort(calMonth, day) === checkOut ? "page-Home_btn--primary" : "page-Home_btn--secondary"} page-Home_cal-day`}
-                        onClick={() => { const d = fmtShort(calMonth, day); d < checkIn || calcNights(checkIn, d) < 1 ? pickCheckIn(day) : pickCheckOut(day); }}>
+                        className={`page-Home_btn ${isStart || isEnd ? "page-Home_btn--primary" : "page-Home_btn--secondary"} page-Home_cal-day${inRange ? " page-Home_cal-day--range" : ""}`}
+                        onClick={() => {
+                          if (!pickingCheckout) {
+                            setCheckIn(dStr);
+                            setCheckOut(dStr);
+                            setPickingCheckout(true);
+                          } else {
+                            if (dObj && sObj && dObj >= sObj) {
+                              setCheckOut(dStr);
+                            } else {
+                              setCheckOut(checkIn);
+                              setCheckIn(dStr);
+                            }
+                            setPickingCheckout(false);
+                          }
+                        }}>
                         {String(day)}
+                      </button>
+                    );
+                  })}
                       </button>
                     ),
                   )}
@@ -208,6 +244,7 @@ export default function HomePage() {
               </div>
             )}
           </div>
+          )}
         </div>
       )}
 
