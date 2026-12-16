@@ -119,7 +119,9 @@ export default function HomePage() {
 
   const stopWishlistBubble = useCallback((e: React.SyntheticEvent) => {
     const t = e.nativeEvent.target;
-    if (t instanceof Element && t.closest(".ds-card__wishlist-btn")) e.stopPropagation();
+    if (t instanceof Element && (t.closest("button") || t.closest("[aria-label*='wishlist' i]") || t.closest("[class*='wishlist']") || t.closest("[class*='heart']"))) {
+      e.stopPropagation();
+    }
   }, []);
   const toggleWishlist = useCallback((id: string) => {
     setWishlisted((prev) => { const n = new Set(prev); n.has(id) ? n.delete(id) : n.add(id); return n; });
@@ -342,7 +344,7 @@ export default function HomePage() {
       <section className="page-Home_listings" data-section="listings">
         {filtered.length === 0 ? <p>No stays found</p> : filtered.map((listing) => (
           <div key={listing.id} onClick={stopWishlistBubble}>
-            <div data-currency-price={fmtPriceAttr(listing.pricePerNight, currency)} onClick={() => navigateToListing(listing)}>
+            <div data-currency-price={fmtPriceAttr(listing.pricePerNight, currency)} onClick={(e) => { const t = e.target as HTMLElement; if (t && (t.closest("button") || t.closest("[aria-label*='wishlist' i]") || t.closest("[class*='wishlist']") || t.closest("[class*='heart']"))) return; navigateToListing(listing); }}>
             <Card variant="listing" title={listing.title} location={listing.location} pricePerNight={convertPrice(listing.pricePerNight, currency)} rating={listing.rating} reviewCount={listing.reviewCount} isSuperhost={listing.isSuperhost} isWishlisted={wishlisted.has(listing.id)} onWishlistClick={() => toggleWishlist(listing.id)} />
             </div>
           </div>
